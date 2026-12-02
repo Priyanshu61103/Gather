@@ -6,6 +6,8 @@ import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import Alert from "./Alert";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
+
 const CreatePost = () => {
   const [postData, setPostData] = useState({
     content: "",
@@ -14,6 +16,7 @@ const CreatePost = () => {
   const alertButton = useSelector((state) => state.alertButton.value);
   const profileData = useSelector((state) => state.profileData.value);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const submitHandler = async () => {
     try {
       console.log(postData);
@@ -51,6 +54,7 @@ const CreatePost = () => {
       const data = await response.json();
       if (data.success) {
         toast.success("Posted Successfully");
+        navigate("/");
         return;
       } else {
         toast.error("Not Posted");

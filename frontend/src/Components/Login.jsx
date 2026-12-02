@@ -104,7 +104,7 @@ const Login = () => {
         credentials: "include",
       });
 
-      if (!response.ok) {
+      if (!response) {
         toast.error("No Response");
         return;
       }
@@ -114,7 +114,8 @@ const Login = () => {
         localStorage.setItem("user", data.payload.username);
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
-       toast.success("Welcome back @" + data.payload.username);
+        toast.success("Welcome back @" + data.payload.username);
+        navigate("/");
       } else {
         toast.error("Error");
         console.log(data.message);
@@ -138,8 +139,8 @@ const Login = () => {
         },
       });
 
-      if (!response.ok) {
-        alert("Error....");
+      if (!response) {
+        toast.error("Error....");
         return;
       }
 
@@ -150,6 +151,7 @@ const Login = () => {
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
         toast.success("Welcome @" + data.payload.username);
+        navigate("/");
       } else {
         toast.error("Error");
         console.log(data.message);

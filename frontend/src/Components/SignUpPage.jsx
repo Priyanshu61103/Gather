@@ -147,11 +147,11 @@ const SignUpPage = () => {
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
         toast.success(
-          "@" +
+          "Welcome @" +
             data.payload.username +
-            " you have successfully created your account. Please Login in to access Gather.",
+            " to Gather.",
         );
-        navigate("/signin");
+        navigate("/");
       } else {
         toast.error("Error");
         console.log(data.message);
