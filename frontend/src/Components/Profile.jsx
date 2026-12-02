@@ -410,28 +410,6 @@ const Profile = () => {
                   )}
                 </div>
               )}
-
-              {selectedDiv == "Likes" && (
-                <div
-                  className={
-                    !editButton
-                      ? "min-h-[300px] w-full flex flex-wrap justify-center gap-6 mt-6 sm:mt-8 opacity-100 z-0"
-                      : "min-h-[300px] w-full flex flex-wrap justify-center gap-6 mt-6 sm:mt-8 opacity-50 z-0"
-                  }
-                >
-                  {postsData && postsData.length > 0 ? (
-                    postsData.map((data) => (
-                      <div key={data._id}>
-                        <div></div>
-                      </div>
-                    ))
-                  ) : (
-                    <h1 className="text-center text-black font-semibold py-8">
-                      No Likes Yet
-                    </h1>
-                  )}
-                </div>
-              )}
             </div>
           </div>
 
