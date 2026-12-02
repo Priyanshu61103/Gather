@@ -56,24 +56,24 @@ const Messages = () => {
 
   return (
     <div className="min-h-screen w-full bg-gray-200">
-      <div className="min-h-screen w-full flex flex-col lg:pl-64 py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 bg-gray-200">
-        <Sidebar />
-        <div className="w-full max-w-3xl min-w-0 mt-16 lg:mt-0">
+      <Sidebar />
+      <div className="min-h-screen lg:ml-64 pt-20 pb-8 px-4 sm:px-6 lg:pt-8 lg:pb-10 lg:px-10 bg-gray-200">
+        <div className="w-full max-w-4xl">
           <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">
             Messages
           </h1>
           <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-1">
             Talk to your friends and family
           </p>
-          <div className="w-full flex flex-col gap-3 sm:gap-4 mt-6 sm:mt-8">
+          <div className="flex flex-col gap-3 sm:gap-4 mt-6 sm:mt-8">
             {connectionArray &&
               connectionArray.map((data) => (
                 <div
-                  className="w-full bg-white rounded-xl p-3 sm:p-4 lg:p-5 overflow-hidden"
+                  className="w-full bg-white rounded-xl p-3 sm:p-4 lg:p-5"
                   key={data[0]._id}
                 >
                   {console.log(data)}
-                  <div className="w-full flex items-center justify-between gap-3 sm:gap-4">
+                  <div className="flex items-center justify-between gap-3 sm:gap-4">
                     <div className="flex items-start sm:items-center gap-x-2.5 sm:gap-x-4 min-w-0 flex-1">
                       <img
                         src={data[0].profile_picture}
@@ -87,7 +87,7 @@ const Messages = () => {
                         <p className="text-gray-600 text-xs sm:text-sm font-semibold truncate">
                           @{data[0].username}
                         </p>
-                        <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-0.5 line-clamp-2 break-words">
+                        <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-0.5 break-words">
                           {data[0].bio}
                         </p>
                       </div>
