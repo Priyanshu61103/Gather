@@ -85,11 +85,11 @@ const Story = () => {
 
   return (
     <div className="w-full min-w-0 z-0">
-      <div className="w-full max-w-[660px] flex items-stretch gap-3 sm:gap-4 overflow-x-auto pb-2 z-0">
+      <div className="w-full flex items-stretch gap-3 sm:gap-4 overflow-x-auto pb-1 z-0">
         <div className="shrink-0 flex items-stretch">
           <div
             onClick={newStoryCreator}
-            className="h-44 w-28 sm:h-52 sm:w-36 lg:h-56 lg:w-44 rounded-2xl flex flex-col justify-center items-center border-2 sm:border-4 border-dashed border-black px-2 text-center cursor-pointer"
+            className="h-44 w-28 sm:h-52 sm:w-36 lg:h-56 lg:w-[188px] rounded-2xl flex flex-col justify-center items-center border-2 sm:border-4 border-dashed border-black px-2 text-center cursor-pointer"
           >
             <img
               src="https://ik.imagekit.io/priyanshu61103/plus-icon-2.png"
@@ -107,7 +107,7 @@ const Story = () => {
             <div
               onClick={() => storyHandler(data._id, index)}
               key={data._id}
-              className="relative h-44 w-28 sm:h-52 sm:w-36 lg:h-56 lg:w-44 rounded-2xl border-2 sm:border-4 border-black overflow-hidden shrink-0 cursor-pointer"
+              className="relative h-44 w-28 sm:h-52 sm:w-36 lg:h-56 lg:w-[188px] rounded-2xl border-2 sm:border-4 border-black overflow-hidden shrink-0 cursor-pointer"
               style={
                 data.media_type == "text"
                   ? { backgroundColor: `${data.background_color}` }

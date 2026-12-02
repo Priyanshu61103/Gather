@@ -51,8 +51,8 @@ const Sidebar = () => {
         ref={sidebarRef}
         className={
           !storyButton && commentSection == "" && share == ""
-            ? `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-72 max-w-[85vw] lg:w-72 border-r-2 bg-white px-5 sm:px-6 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto`
-            : `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-72 max-w-[85vw] lg:w-72 border-r-2 bg-white px-5 sm:px-6 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto opacity-10`
+            ? `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto`
+            : `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto opacity-10`
         }
       >
         <div>
@@ -66,7 +66,7 @@ const Sidebar = () => {
             <img
               src="https://ik.imagekit.io/priyanshu61103/gather-logo.png"
               alt=""
-              className="h-24 w-40 lg:h-36 lg:w-56 object-contain"
+              className="h-24 w-40 lg:h-36 lg:w-52 object-contain"
             />
           </div>
 
