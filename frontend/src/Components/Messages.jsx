@@ -56,9 +56,9 @@ const Messages = () => {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
-      <div className="min-h-screen w-full flex flex-col lg:pl-64 py-4 sm:py-6 lg:py-10 px-3 sm:px-6 lg:px-14 bg-gray-200">
+      <div className="min-h-screen w-full flex flex-col lg:pl-64 py-4 sm:py-6 lg:py-10 px-3 sm:px-6 lg:px-10 xl:px-14 bg-gray-200">
         <Sidebar />
-        <div className="w-full max-w-4xl mx-auto mt-16 lg:mt-0">
+        <div className="w-full max-w-4xl mx-auto lg:ml-6 xl:mx-auto mt-16 lg:mt-0">
           <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">
             Messages
           </h1>
