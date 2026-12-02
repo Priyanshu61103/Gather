@@ -16,6 +16,7 @@ import OtpVerification from "./Components/OtpVerification";
 import Protected from "./Components/Protected";
 import SignInPage from "./Components/SignInPage";
 import CurrentPost from "./Components/CurrentPost";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   return (
