@@ -209,21 +209,25 @@ const CommentSection = () => {
   };
 
   return (
-    <div className="h-full w-full fixed inset-0 top-20 flex justify-center z-50 opacity-100">
-      <div className="h-[500px] w-[500px] bg-white rounded-xl">
-        <div className="mx-10 mt-8 flex justify-end">
-          <X onClick={commentSectionHandler} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-black/40 overflow-y-auto">
+      <div className="w-full max-w-[500px] max-h-[85vh] sm:max-h-[540px] bg-white rounded-xl flex flex-col overflow-hidden shadow-xl">
+        <div className="px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 pb-2 flex justify-end shrink-0">
+          <X
+            onClick={commentSectionHandler}
+            className="cursor-pointer shrink-0"
+          />
         </div>
-        <div className="mx-10 flex gap-x-4">
-          <div>
+
+        <div className="px-4 sm:px-6 md:px-10 flex items-center gap-2.5 sm:gap-4 shrink-0">
+          <div className="shrink-0">
             <img
               src={userProfileData.payload[0].profile_picture}
-              className="h-12 w-12 lg:h-16 lg:w-16 rounded-full"
+              className="h-10 w-10 sm:h-12 sm:w-12 lg:h-16 lg:w-16 rounded-full object-cover"
             />
           </div>
           <form
             onSubmit={submitHandler}
-            className="flex justify-center items-center"
+            className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3"
           >
             <input
               onChange={(event) => setText(event.target.value)}
@@ -231,41 +235,43 @@ const CommentSection = () => {
               type="text"
               id="comment"
               placeholder="Post your Comment..."
-              className="w-44 lg:w-60 outline-none border-b-2 border-black p-2"
+              className="flex-1 min-w-0 outline-none border-b-2 border-black py-1.5 sm:py-2 px-1 text-sm sm:text-base"
             />
-            <button className="h-12 w-12 lg:h-16 lg:w-16 flex justify-center items-center bg-black rounded-full">
-              <Send color="white" />
+            <button className="h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 shrink-0 flex justify-center items-center bg-black rounded-full cursor-pointer">
+              <Send color="white" className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </form>
         </div>
 
-        <h1 className="m-10 mb-0 font-bold text-xl">
+        <h1 className="px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 pb-2 font-bold text-lg sm:text-xl shrink-0">
           {comments.length} Comments
         </h1>
 
-        <div className="m-10 mt-5">
+        <div className="px-4 sm:px-6 md:px-10 pb-6 pt-2 overflow-y-auto flex-1 min-h-0">
           {comments.map((data, index) => (
             <div
               key={data._id}
-              className="mb-5 pb-4 border-b-2 border-gray-400"
+              className="mb-4 sm:mb-5 pb-3 sm:pb-4 border-b-2 border-gray-400 last:border-b-0 last:mb-0"
             >
               {dataArr != [] && (
-                <div className="flex gap-x-2">
+                <div className="flex items-start gap-2.5 sm:gap-3">
                   <img
                     src={dataArr[index][0].profile_picture}
-                    className="h-12 w-12 rounded-full"
+                    className="h-9 w-9 sm:h-12 sm:w-12 rounded-full object-cover shrink-0"
                   />
-                  <div>
-                    <div className="flex gap-x-5">
-                      <h1 className="font-bold">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-4 gap-y-0.5">
+                      <h1 className="font-bold text-sm sm:text-base break-words">
                         {dataArr[index][0].full_name}
                       </h1>
-                      <p className="font-light">
+                      <p className="font-light text-xs sm:text-sm shrink-0">
                         {moment(data.createdAt).fromNow()}
                       </p>
                     </div>
-                    <h1>{data.text}</h1>
-                    <div className="flex gap-x-12 mt-2">
+                    <p className="text-sm sm:text-base break-words mt-0.5">
+                      {data.text}
+                    </p>
+                    <div className="flex items-center gap-8 sm:gap-12 mt-2">
                       <ThumbsUp
                         size={16}
                         color={
@@ -276,6 +282,7 @@ const CommentSection = () => {
                             : "black"
                         }
                         onClick={() => likesHandler(data._id)}
+                        className="cursor-pointer shrink-0"
                       />
                       <ThumbsDown
                         size={16}
@@ -287,6 +294,7 @@ const CommentSection = () => {
                             : "black"
                         }
                         onClick={() => dislikesHandler(data._id)}
+                        className="cursor-pointer shrink-0"
                       />
                     </div>
                   </div>

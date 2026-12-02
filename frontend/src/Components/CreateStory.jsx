@@ -88,85 +88,82 @@ const CreateStory = () => {
     }
   };
   return (
-    <div className="lg:h-[420px] lg:w-screen h-80 w-80 fixed inset-0 top-8 lg:top-0 flex lg:justify-center z-50 opacity-100 ml-3 lg:ml-0">
-      <div>
+    <div className="fixed inset-0 z-50 flex justify-center items-start sm:items-center overflow-y-auto px-3 sm:px-6 py-6 sm:py-8">
+      <div className="w-full max-w-[515px] my-auto">
         {alertButton.payload != "" && alertButton.payload && (
-          <div className="relative z-20">
+          <div className="mb-3 z-20">
             <Alert />
           </div>
         )}
-        <div className={(alertButton.payload != "" && alertButton.payload) ? "h-fit relative lg:left-[395px] left-0 lg:bottom-12 bottom-8":"h-fit"}>
-          <div className="h-12 w-72 lg:w-96 flex gap-x-28 lg:gap-x-40 items-center mb-3">
-            <div onClick={() => dispatch(switchOff())}>
-              <ArrowBigLeft />
-            </div>
-            <h1 className="text-gray-600 font-bold text-md lg:text-lg">
+        <div className="w-full">
+          <div className="h-11 sm:h-12 w-full flex items-center justify-between mb-3">
+            <button
+              type="button"
+              onClick={() => dispatch(switchOff())}
+              className="p-1.5 rounded-lg hover:bg-black/10 shrink-0 cursor-pointer"
+            >
+              <ArrowBigLeft className="w-6 h-6 shrink-0" />
+            </button>
+            <h1 className="text-gray-600 font-bold text-base sm:text-lg">
               Create Story
             </h1>
+            <div className="w-9 shrink-0"></div>
           </div>
-          <form action="" onSubmit={storyHandler}>
+          <form action="" onSubmit={storyHandler} className="w-full">
             <textarea
               name=""
               id=""
-              rows="12"
-              cols="60"
+              rows="9"
               placeholder="What's on your mind ?"
-              className="hidden lg:block rounded-lg p-5 placeholder:text-lg placeholder:font-semibold"
+              className="w-full rounded-lg p-3 sm:p-5 text-sm sm:text-base placeholder:text-base sm:placeholder:text-lg placeholder:font-semibold outline-none resize-none"
               style={{
                 backgroundColor: `${bgColor[index]}`,
                 "--placeholder-color": textColor[index],
               }}
               onChange={(event) => setText(event.target.value)}
             ></textarea>
-            <textarea
-              name=""
-              id=""
-              rows="12"
-              cols="38"
-              placeholder="What's on your mind ?"
-              className="lg:hidden rounded-lg p-2 placeholder:text-lg placeholder:font-semibold"
-              style={{
-                backgroundColor: `${bgColor[index]}`,
-                "--placeholder-color": textColor[index],
-              }}
-              onChange={(event) => setText(event.target.value)}
-            ></textarea>
-            <div className="flex mt-2 gap-x-2">
+            <div className="flex flex-wrap mt-3 gap-2">
               {bgColor.map((color, itr) => (
-                <div
+                <button
+                  type="button"
+                  key={color}
                   onClick={() => colorHandler(itr)}
-                  className="h-10 w-10 rounded-full border-2 border-black"
+                  className="h-8 w-8 sm:h-10 sm:w-10 rounded-full border-2 border-black shrink-0 cursor-pointer"
                   style={{ backgroundColor: `${color}` }}
-                ></div>
+                ></button>
               ))}
             </div>
             {textBox && (
-              <div className="flex my-10 gap-x-4">
-                <button className="h-15 lg:w-60 w-40 p-2 bg-white text-black font-semibold flex gap-x-2 justify-center items-center text-xl rounded-lg">
-                  <Text color="black" />
-                  Text
+              <div className="flex flex-col sm:flex-row my-5 sm:my-8 gap-3 sm:gap-4 w-full">
+                <button
+                  type="button"
+                  className="h-12 sm:h-14 flex-1 min-w-0 px-3 bg-white text-black font-semibold flex gap-x-2 justify-center items-center text-base sm:text-xl rounded-lg cursor-pointer"
+                >
+                  <Text color="black" className="w-5 h-5 shrink-0" />
+                  <span>Text</span>
                 </button>
                 <label
                   htmlFor="photo-video"
-                  className="h-15 lg:w-60 w-40 p-2 bg-black text-white font-semibold flex gap-x-2 justify-center items-center text-xl rounded-lg"
+                  className="h-12 sm:h-14 flex-1 min-w-0 px-3 bg-black text-white font-semibold flex gap-x-2 justify-center items-center text-base sm:text-xl rounded-lg cursor-pointer"
                 >
-                  <Upload />
-                  Photo/Video
+                  <Upload className="w-5 h-5 shrink-0" />
+                  <span>Photo/Video</span>
                 </label>
               </div>
             )}
             {!textBox && (
-              <div className="flex my-10 gap-x-4">
+              <div className="flex flex-col sm:flex-row my-5 sm:my-8 gap-3 sm:gap-4 w-full">
                 <button
+                  type="button"
                   onClick={boxHandler}
-                  className="h-15 lg:w-60 w-40 p-2 bg-black text-white font-semibold flex gap-x-2 justify-center items-center text-xl rounded-lg"
+                  className="h-12 sm:h-14 flex-1 min-w-0 px-3 bg-black text-white font-semibold flex gap-x-2 justify-center items-center text-base sm:text-xl rounded-lg cursor-pointer"
                 >
-                  <Text />
-                  Text
+                  <Text className="w-5 h-5 shrink-0" />
+                  <span>Text</span>
                 </button>
-                <label className="h-15 lg:w-60 w-40 p-2 bg-white text-black font-semibold flex gap-x-2 justify-center items-center text-xl rounded-lg">
-                  <Upload color="black" />
-                  Photo/Video
+                <label className="h-12 sm:h-14 flex-1 min-w-0 px-3 bg-white text-black font-semibold flex gap-x-2 justify-center items-center text-base sm:text-xl rounded-lg cursor-pointer">
+                  <Upload color="black" className="w-5 h-5 shrink-0" />
+                  <span>Photo/Video</span>
                 </label>
               </div>
             )}
@@ -180,10 +177,10 @@ const CreateStory = () => {
               id="photo-video"
               className="hidden"
             />
-            <div>
-              <button className="h-15 p-2 lg:p-4 lg:w-[515px] w-[340px] rounded-lg text-lg font-semibold flex justify-center gap-x-2 text-gray-200 items-center bg-purple-600">
-                <Sparkle />
-                Create Story
+            <div className="w-full">
+              <button className="h-12 sm:h-14 px-4 w-full rounded-lg text-base sm:text-lg font-semibold flex justify-center gap-x-2 text-gray-200 items-center bg-purple-600 cursor-pointer">
+                <Sparkle className="w-5 h-5 shrink-0" />
+                <span>Create Story</span>
               </button>
             </div>
           </form>

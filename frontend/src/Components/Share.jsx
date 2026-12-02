@@ -18,32 +18,43 @@ const Share = () => {
   }
 
   return (
-    <div className="h-full w-full fixed inset-0 top-72 flex justify-center z-50 opacity-100">
-      <div className="h-[250px] w-[400px] lg:w-[500px] bg-white rounded-xl px-10">
-        <div className="mt-8 w-full flex justify-between">
-          <h1 className="text-xl font-bold">Share</h1>
-          <X onClick={shareHandler} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div className="w-full max-w-[500px] bg-white rounded-xl px-4 sm:px-7 md:px-10 py-5 sm:py-7 shadow-xl my-auto">
+        <div className="w-full flex items-center justify-between">
+          <h1 className="text-lg sm:text-xl font-bold">Share</h1>
+          <X
+            onClick={shareHandler}
+            className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 cursor-pointer"
+          />
         </div>
-        <div className="mt-5">
-          <div className="h-full flex justify-around items-center">
-            <WhatsappShareButton url={link}>
-              <WhatsappIcon size={60} round={true} />
+        <div className="mt-5 sm:mt-6">
+          <div className="w-full flex flex-wrap justify-around items-center gap-3 sm:gap-4">
+            <WhatsappShareButton url={link} className="shrink-0">
+              <WhatsappIcon className="w-11 h-11 sm:w-14 sm:h-14" round={true} />
             </WhatsappShareButton>
-            <TwitterShareButton url={link}>
-              <XIcon size={60} round={true} />
+            <TwitterShareButton url={link} className="shrink-0">
+              <XIcon className="w-11 h-11 sm:w-14 sm:h-14" round={true} />
             </TwitterShareButton>
-            <FacebookShareButton url={link}>
-              <FacebookIcon size={60} round={true} />
+            <FacebookShareButton url={link} className="shrink-0">
+              <FacebookIcon className="w-11 h-11 sm:w-14 sm:h-14" round={true} />
             </FacebookShareButton>
-             <LinkedinShareButton url={link}>
-              <LinkedinIcon size={60} round={true} />
+            <LinkedinShareButton url={link} className="shrink-0">
+              <LinkedinIcon className="w-11 h-11 sm:w-14 sm:h-14" round={true} />
             </LinkedinShareButton>
           </div>
-          <div className="mt-5 flex justify-center items-center border-2 border-gray-500 rounded-xl p-2">
-             <input type="text" value={link} className="w-full m-2 outline-none"/>
-             <div>
-                <button className="border-2 border-gray-400 rounded-xl p-1" onClick={copyHandler}>Copy</button>
-             </div>
+          <div className="mt-5 sm:mt-6 flex items-center gap-2 border-2 border-gray-500 rounded-xl p-1.5 sm:p-2">
+            <input
+              type="text"
+              value={link}
+              className="flex-1 min-w-0 px-2 py-1 text-xs sm:text-sm outline-none bg-transparent"
+            />
+            <button
+              type="button"
+              className="border-2 border-gray-400 rounded-xl px-3 py-1 text-xs sm:text-sm font-medium shrink-0 cursor-pointer"
+              onClick={copyHandler}
+            >
+              Copy
+            </button>
           </div>
         </div>
       </div>

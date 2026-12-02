@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../index.css";
 import Sidebar from "./Sidebar";
-import { Show } from "@clerk/react";
 import SignInPage from "./SignInPage";
 import Feed from "./Feed";
 import { useSelector } from "react-redux";
@@ -64,11 +63,11 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="h-fit pb-10 w-fit lg:w-[1350px] bg-gray-200">
-      <div>
+    <div className="min-h-screen w-full overflow-x-hidden pb-10 bg-gray-200">
+      <div className="w-full">
         {profile && profile[0] && username == full_name && (
-          <div className="fixed w-full h-screen flex justify-center items-center z-20">
-            <div className="mr-80">
+          <div className="fixed inset-0 w-full min-h-screen p-4 flex justify-center items-center z-20 overflow-y-auto">
+            <div className="w-full max-w-lg flex justify-center">
               <ProfilePopUp />
             </div>
           </div>
@@ -79,11 +78,11 @@ function HomePage() {
         <div
           className={
             profile && username != full_name
-              ? "h-auto z-0 lg:z-1"
-              : "opacity-10 z-0 lg:z-10"
+              ? "w-full h-auto z-0 lg:z-1"
+              : "w-full opacity-10 z-0 lg:z-10"
           }
         >
-          <div className="mt-16 lg:mt-0">
+          <div className="pt-16 lg:pt-0 w-full">
             <Feed />
           </div>
           {storyButton && <CreateStory />}
