@@ -267,7 +267,7 @@ const Profile = () => {
 
                 <div className="w-full border-t border-gray-200 px-4 py-3 flex justify-center">
                   <div className="w-full max-w-md flex items-center justify-center bg-gray-100 p-1 gap-x-1.5 rounded-xl">
-                    {["Posts", "Media", "Likes"].map((data, index) => (
+                    {["Posts", "Media"].map((data, index) => (
                       <button
                         type="button"
                         key={index}
