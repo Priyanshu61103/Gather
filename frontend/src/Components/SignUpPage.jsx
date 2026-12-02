@@ -165,20 +165,20 @@ const SignUpPage = () => {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <div className="h-screen w-screen flex justify-center items-center bg-neutral-500">
-        <div>
-          <div className="h-fit w-72 lg:w-96 bg-white text-black rounded-t-xl flex justify-center mr-10 lg:mr-0 py-7 lg:py-10">
-            <div>
+      <div className="min-h-screen w-full overflow-x-hidden flex justify-center items-center bg-neutral-500 px-4 py-8">
+        <div className="w-full max-w-[384px]">
+          <div className="w-full bg-white text-black rounded-t-xl px-5 sm:px-8 py-7 lg:py-10 shadow-md">
+            <div className="w-full">
               <div className="text-center">
-                <h1 className="font-bold text-md lg:text-lg">
+                <h1 className="font-bold text-base lg:text-lg">
                   Create your account
                 </h1>
-                <p className="text-xs lg:text-sm text-gray-400">
+                <p className="text-xs lg:text-sm text-gray-400 mt-1">
                   Welcome! Please Fill the details to get started.
                 </p>
               </div>
               <div>
-                <div className="h-20 w-full flex justify-center items-center">
+                <div className="py-4 w-full flex justify-center items-center overflow-hidden">
                   <GoogleLogin
                     width="250"
                     onSuccess={googleAuthHandler}
@@ -186,17 +186,17 @@ const SignUpPage = () => {
                   />
                 </div>
 
-                <div className="flex gap-x-4 justify-center items-center">
-                  <div className="h-0.5 w-28 lg:w-36 bg-gray-100"></div>
-                  <p className="tet-sm text-gray-500">or</p>
-                  <div className="h-0.5 w-28 lg:w-36 bg-gray-100"></div>
+                <div className="flex gap-x-3 sm:gap-x-4 justify-center items-center">
+                  <div className="h-0.5 flex-1 bg-gray-100"></div>
+                  <p className="text-xs sm:text-sm text-gray-500">or</p>
+                  <div className="h-0.5 flex-1 bg-gray-100"></div>
                 </div>
                 <form
                   action=""
-                  className="flex flex-wrap gap-8 justify-center mt-8"
+                  className="flex flex-col gap-5 sm:gap-6 mt-6 sm:mt-8 w-full"
                   onSubmit={signUpHandler}
                 >
-                  <div className={emailValidity != "" && "ml-4 lg:ml-0"}>
+                  <div className="w-full">
                     <h1
                       htmlFor="email"
                       className="font-semibold text-xs lg:text-sm mb-1"
@@ -206,7 +206,7 @@ const SignUpPage = () => {
                     <input
                       type="text"
                       placeholder="Enter your email address"
-                      className="lg:w-80 w-64 border-2 p-2 rounded-lg placeholder:text-xs lg:text-sm outline-none border-gray-200"
+                      className="w-full border-2 p-2 rounded-lg placeholder:text-xs lg:text-sm outline-none border-gray-200"
                       onChange={(event) => {
                         setEmailValidity("");
                         setEmail(event.target.value);
@@ -217,10 +217,14 @@ const SignUpPage = () => {
                           : { border: "2px solid red" }
                       }
                     />
-                    <p className="ml-4 lg:ml-0 text-red-500">{emailValidity}</p>
+                    {emailValidity != "" && (
+                      <p className="text-xs sm:text-sm text-red-500 mt-1 break-words">
+                        {emailValidity}
+                      </p>
+                    )}
                   </div>
 
-                  <div className={passwordValidity != "" && "ml-4 lg:ml-0"}>
+                  <div className="w-full">
                     <h1
                       htmlFor="email"
                       className="font-semibold text-xs lg:text-sm mb-1"
@@ -228,7 +232,7 @@ const SignUpPage = () => {
                       Password
                     </h1>
                     <div
-                      className="flex lg:w-80 w-64 border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
+                      className="flex w-full border-2 p-2 rounded-lg border-gray-200 justify-between items-center gap-2"
                       style={
                         passwordValidity == ""
                           ? { border: "2px solid gray" }
@@ -239,7 +243,7 @@ const SignUpPage = () => {
                         <input
                           type="password"
                           placeholder="Enter your password"
-                          className="outline-none placeholder:text-xs lg:text-sm"
+                          className="w-full min-w-0 outline-none placeholder:text-xs lg:text-sm"
                           onChange={(event) => {
                             setPasswordValidity("");
                             setPassword(event.target.value);
@@ -249,7 +253,7 @@ const SignUpPage = () => {
                         <input
                           type="text"
                           placeholder="Create a password"
-                          className="w-76 outline-none placeholder:text-sm"
+                          className="w-full min-w-0 outline-none placeholder:text-xs lg:text-sm"
                           onChange={(event) => {
                             setPasswordValidity("");
                             setPassword(event.target.value);
@@ -259,16 +263,18 @@ const SignUpPage = () => {
                       <img
                         src="https://ik.imagekit.io/priyanshu61103/password-eye-icon.png"
                         alt=""
-                        className="h-6 w-7"
+                        className="h-5 w-6 sm:h-6 sm:w-7 shrink-0 cursor-pointer"
                         onClick={() => setVisibility(!visibility)}
                       />
                     </div>
-                    <p className="ml-4 lg:ml-0 text-red-500">
-                      {passwordValidity}
-                    </p>
+                    {passwordValidity != "" && (
+                      <p className="text-xs sm:text-sm text-red-500 mt-1 break-words">
+                        {passwordValidity}
+                      </p>
+                    )}
                   </div>
 
-                  <button className="lg:w-80 w-64 p-2 bg-black rounded-lg flex justify-center text-sm lg:text-md items-center font-semibold text-white">
+                  <button className="w-full p-2.5 bg-black rounded-lg flex justify-center text-sm lg:text-base items-center font-semibold text-white cursor-pointer">
                     Continue
                   </button>
                 </form>
@@ -276,8 +282,8 @@ const SignUpPage = () => {
             </div>
           </div>
 
-          <div className="h-fit w-72 lg:w-96 bg-gray-100 text-black rounded-b-xl flex text-sm">
-            <div className="h-12 w-full flex justify-center items-center gap-x-1 text-sm lg:text-md">
+          <div className="w-full bg-gray-100 text-black rounded-b-xl flex text-sm shadow-md">
+            <div className="min-h-12 py-2 px-4 w-full flex flex-wrap justify-center items-center gap-x-1 text-xs sm:text-sm">
               <p>Already have an account?</p>
               <Link to="/">
                 <p className="font-semibold">Login</p>
