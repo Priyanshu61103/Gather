@@ -55,10 +55,10 @@ const Messages = () => {
   }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
-      <div className="min-h-screen w-full flex flex-col lg:pl-52 py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 bg-gray-200">
+    <div className="min-h-screen w-full bg-gray-200">
+      <div className="min-h-screen w-full flex flex-col lg:pl-64 py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 bg-gray-200">
         <Sidebar />
-        <div className="w-full min-w-0 mt-16 lg:mt-0">
+        <div className="w-full max-w-3xl min-w-0 mt-16 lg:mt-0">
           <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">
             Messages
           </h1>
