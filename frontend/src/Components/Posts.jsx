@@ -144,18 +144,18 @@ const Posts = () => {
   }, []);
 
   return (
-    <div className="z-0">
-      <div className="flex flex-col gap-4 mb-10">
-        <div>
+    <div className="w-full min-w-0 z-0">
+      <div className="w-full flex flex-col gap-4 mb-10">
+        <div className="w-full">
           {postData.map((data, index) => (
             <div
               key={data._id}
-              className="h-fit lg:w-[660px] w-fit bg-white rounded-lg text-black p-5 my-10 z-30"
+              className="w-full max-w-[660px] bg-white rounded-lg text-black p-4 sm:p-5 my-5 sm:my-8 z-30 overflow-hidden"
             >
               {arr[index] && (
-                <div>
-                  <Link to={`/profile/${arr[index].email}`}>
-                    <div className="w-fit p-2 pl-0 rounded-xl flex gap-x-2 hover:bg-gray-1x00">
+                <div className="w-full">
+                  <Link to={`/profile/${arr[index].email}`} className="inline-block max-w-full">
+                    <div className="max-w-full p-1.5 sm:p-2 pl-0 rounded-xl flex items-center gap-x-2.5 sm:gap-x-3 hover:bg-gray-100">
                       <img
                         src={
                           arr[index].profile_picture
@@ -163,16 +163,16 @@ const Posts = () => {
                             : "../../assets/sample_profile.jpg"
                         }
                         alt=""
-                        className="h-12 w-12 lg:h-16 lg:w-16 rounded-full"
+                        className="h-11 w-11 sm:h-12 sm:w-12 lg:h-16 lg:w-16 rounded-full object-cover shrink-0"
                       />
-                      <div>
-                        <h1 className="font-bold text-md lg:text-lg">
+                      <div className="min-w-0">
+                        <h1 className="font-bold text-sm sm:text-base lg:text-lg truncate">
                           {arr[index].full_name}
                         </h1>
-                        <div className="flex justify-center items-center gap-x-2 text-gray-600 text-xs lg:text-sm font-semibold">
-                          <p>@{arr[index].username}</p>
-                          <div className="h-1 w-1 rounded-full text-sm lg:text-md bg-gray-600"></div>
-                          <p>{moment(data.createdAt).fromNow()}</p>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-gray-600 text-xs lg:text-sm font-semibold">
+                          <p className="truncate">@{arr[index].username}</p>
+                          <div className="h-1 w-1 rounded-full bg-gray-600 shrink-0"></div>
+                          <p className="shrink-0">{moment(data.createdAt).fromNow()}</p>
                         </div>
                       </div>
                     </div>
@@ -180,12 +180,12 @@ const Posts = () => {
                   <div className="hidden">
                     {(contentArray = data.content.split(" "))}
                   </div>
-                  <div>
-                    <div className="w-72 lg:w-full my-5 flex flex-wrap text-black gap-x-1">
+                  <div className="w-full">
+                    <div className="w-full my-3 sm:my-5 flex flex-wrap text-black gap-x-1 gap-y-0.5 break-words">
                       {contentArray.map((info, index) => (
-                        <div key={index}>
+                        <div key={index} className="max-w-full">
                           <h1
-                            className="font-semibold text-sm lg:text-md"
+                            className="font-semibold text-sm lg:text-base break-words"
                             style={
                               info.includes("#")
                                 ? { color: "blue" }
@@ -198,35 +198,42 @@ const Posts = () => {
                       ))}
                     </div>
                   </div>
-                  <div>
-                    {data.post_type != "text" && (
-                      <img src={data.image_urls[0]} alt="" className="h-auto w-72 lg:w-auto"/>
-                    )}
-                  </div>
-                  <div className="h-1 w-full bg-gray-300 rounded-full my-5"></div>
-                  <div className="flex gap-x-4">
+                  {data.post_type != "text" && (
+                    <div className="w-full overflow-hidden rounded-lg">
+                      <img
+                        src={data.image_urls[0]}
+                        alt=""
+                        className="w-full max-h-[520px] h-auto object-cover rounded-lg"
+                      />
+                    </div>
+                  )}
+                  <div className="h-0.5 sm:h-1 w-full bg-gray-300 rounded-full my-4 sm:my-5"></div>
+                  <div className="flex items-center gap-x-5 sm:gap-x-6">
                     <div
                       onClick={() =>
                         postReactionHandler(data._id, data.likes_count)
                       }
-                      className="flex gap-x-2"
+                      className="flex items-center gap-x-2 cursor-pointer"
                     >
                       {data.likes_count.includes(
                         localStorage.getItem("email"),
                       ) ? (
-                        <Heart color="red" />
+                        <Heart color="red" className="w-5 h-5 sm:w-6 sm:h-6" />
                       ) : (
-                        <Heart color="gray" />
+                        <Heart color="gray" className="w-5 h-5 sm:w-6 sm:h-6" />
                       )}
                     </div>
                     <div
                       onClick={()=>commentSectionHandler(data._id)}
-                      className="flex gap-x-2"
+                      className="flex items-center gap-x-2 cursor-pointer"
                     >
-                      <MessageCircle color="gray" />
+                      <MessageCircle color="gray" className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <div  onClick={()=>shareHandler(data._id)} className="flex gap-x-2">
-                      <Share2 color="gray" />
+                    <div
+                      onClick={()=>shareHandler(data._id)}
+                      className="flex items-center gap-x-2 cursor-pointer"
+                    >
+                      <Share2 color="gray" className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                   </div>
                 </div>

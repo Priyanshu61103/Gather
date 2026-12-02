@@ -56,38 +56,36 @@ const ConnectionsTab = () => {
   }, [userData]);
 
   return (
-    <div>
+    <div className="w-full">
       {connectionArray && (
-        <div className="w-80 h-fit bg-white rounded-lg p-5">
-          <h1 className="font-bold text-black">Connections</h1>
+        <div className="w-full max-w-[320px] bg-white rounded-xl p-4 sm:p-5 overflow-hidden">
+          <h1 className="font-bold text-sm sm:text-base text-black">Connections</h1>
           {connectionArray.map((data) => (
-            <Link to={`/profile/${data[0].email}`}>
+            <Link to={`/profile/${data[0].email}`} key={data[0]._id} className="block w-full">
               <div
-                className="flex justify-between my-4 hover:bg-neutral-200 rounded-full"
-                key={data[0]._id}
+                className="flex items-center justify-between my-3 sm:my-4 p-1.5 hover:bg-neutral-200 rounded-full min-w-0"
               >
-                <div className="flex gap-x-2 ">
-                  <div>
+                <div className="flex items-center gap-x-2.5 min-w-0 flex-1">
+                  <div className="shrink-0">
                     {data && data[0].profile_picture && (
                       <img
                         src={data[0].profile_picture}
                         alt=""
-                        className="h-12 w-12 rounded-full"
+                        className="h-10 w-10 sm:h-12 sm:w-12 rounded-full object-cover"
                       />
                     )}
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     {data && data[0].profile_picture && (
-                      <h1 className="font-bold text-sm text-black">
+                      <h1 className="font-bold text-xs sm:text-sm text-black truncate">
                         {data[0].full_name}
                       </h1>
                     )}
-                    <p className="w-48 text-xs text-gray-600 truncate">
+                    <p className="w-full text-xs text-gray-600 truncate">
                       {data[0].bio}
                     </p>
                   </div>
                 </div>
-                <div></div>
               </div>
             </Link>
           ))}
