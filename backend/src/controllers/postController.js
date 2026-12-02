@@ -8,6 +8,7 @@ export async function createPostController(req, resp) {
     const data = req.body;
     const files = req.files;
     const image_urls = [];
+    console.log(data,files);
     if (!data.image_urls) {
       console.log(files);
       const stream = fs.createReadStream(files[0].path);
