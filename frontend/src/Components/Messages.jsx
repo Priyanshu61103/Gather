@@ -55,50 +55,58 @@ const Messages = () => {
   }, []);
 
   return (
-    <div>
-      <div className="min-h-screen h-auto flex flex-col lg:ml-72 lg:py-10 lg:px-16 w-auto bg-gray-200">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
+      <div className="min-h-screen w-full flex flex-col lg:pl-64 py-4 sm:py-6 lg:py-10 px-3 sm:px-6 lg:px-14 bg-gray-200">
         <Sidebar />
-        <div className="mt-16 lg:mt-0 p-4 pl-2 lg:p-0">
-          <h1 className="text-black text-2xl lg:text-4xl font-bold">
+        <div className="w-full max-w-4xl mx-auto mt-16 lg:mt-0">
+          <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">
             Messages
           </h1>
-          <p className="text-gray-600 font-semibold text-sm lg:text-md mt-0 lg:mt-2">
+          <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-1">
             Talk to your friends and family
           </p>
-          <div className="flex flex-col gap-4 mt-8">
+          <div className="w-full flex flex-col gap-3 sm:gap-4 mt-6 sm:mt-8">
             {connectionArray &&
               connectionArray.map((data) => (
                 <div
-                  className="h-fit w-fit bg-white p-2 lg:p-5"
+                  className="w-full bg-white rounded-xl p-3 sm:p-4 lg:p-5 overflow-hidden"
                   key={data[0]._id}
                 >
                   {console.log(data)}
-                  <div className="flex gap-x-2">
-                    <div>
+                  <div className="w-full flex items-center justify-between gap-3 sm:gap-4">
+                    <div className="flex items-start sm:items-center gap-x-2.5 sm:gap-x-4 min-w-0 flex-1">
                       <img
                         src={data[0].profile_picture}
                         alt=""
-                        className="h-12 w-12 lg:h-20 lg:w-20 rounded-full"
+                        className="h-11 w-11 sm:h-14 sm:w-14 lg:h-20 lg:w-20 rounded-full object-cover shrink-0"
                       />
+                      <div className="min-w-0 flex-1">
+                        <h1 className="font-bold text-sm sm:text-base lg:text-lg truncate">
+                          {data[0].full_name}
+                        </h1>
+                        <p className="text-gray-600 text-xs sm:text-sm font-semibold truncate">
+                          @{data[0].username}
+                        </p>
+                        <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-0.5 line-clamp-2 break-words">
+                          {data[0].bio}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h1 className="font-bold">{data[0].full_name}</h1>
-                      <p className="text-gray-600 text-sm lg:text-md font-semibold">
-                        @{data[0].username}
-                      </p>
-                      <p className="text-gray-600 font-semibold text-sm lg:text-md lg:w-[500px] w-[200px]">
-                        {data[0].bio}
-                      </p>
-                    </div>
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 shrink-0">
                       <Link to={`/messages/${data[0].email}`}>
-                        <button className="lg:h-12 lg:w-12 h-8 w-8 flex justify-center items-center bg-gray-200">
-                          <MessageSquare />
+                        <button
+                          type="button"
+                          className="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 flex justify-center items-center bg-gray-200 hover:bg-gray-300 rounded-lg cursor-pointer shrink-0"
+                        >
+                          <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />
                         </button>
                       </Link>
                       <Link to={`/profile/${data[0].email}`}>
-                        <button className="lg:h-12 lg:w-12 h-8 w-8 flex justify-center items-center bg-gray-200">
-                          <Eye />
+                        <button
+                          type="button"
+                          className="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 flex justify-center items-center bg-gray-200 hover:bg-gray-300 rounded-lg cursor-pointer shrink-0"
+                        >
+                          <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
                         </button>
                       </Link>
                     </div>

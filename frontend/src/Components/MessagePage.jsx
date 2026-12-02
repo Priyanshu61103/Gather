@@ -111,15 +111,16 @@ const MessagePage = () => {
   };
 
   return (
-    <div>
-      <div className="h-fit flex flex-col lg:ml-[250px] w-[375px] lg:w-[1150px] bg-gray-100">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-100">
+      <div className="min-h-screen w-full flex flex-col lg:pl-64 bg-gray-100">
         <Sidebar />
-        <div className="h-fit w-full bg-gray-200 p-2 mr-20 lg:mr-0 mb-12 lg:mb-0 lg:mx-16 px-10 py-1 relative top-16 lg:top-0 border-b-2 border-gray-400">
+
+        <div className="w-full bg-gray-200 px-4 sm:px-6 lg:px-10 py-3 mt-16 lg:mt-0 border-b-2 border-gray-400 shrink-0">
           <div>
             {senderData &&
               senderData.map((data) => (
                 <div key={data._id}>
-                  <div className="w-fit h-fit flex gap-x-2 items-center">
+                  <div className="max-w-full flex items-center gap-x-3 min-w-0">
                     <img
                       src={
                         data.profile_picture
@@ -127,14 +128,14 @@ const MessagePage = () => {
                           : "../../assets/sample_profile.jpg"
                       }
                       alt=""
-                      className="h-12 w-12 rounded-full"
+                      className="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-cover shrink-0"
                     />
-                    <div>
-                      <h1 className="font-semibold text-lg">
+                    <div className="min-w-0">
+                      <h1 className="font-semibold text-base sm:text-lg truncate">
                         {data.full_name}
                       </h1>
-                      <div className="flex justify-center items-center gap-x-2 text-gray-600 text-sm font-semibold">
-                        <p>@{data.username}</p>
+                      <div className="flex items-center gap-x-2 text-gray-600 text-xs sm:text-sm font-semibold">
+                        <p className="truncate">@{data.username}</p>
                       </div>
                     </div>
                   </div>
@@ -142,53 +143,54 @@ const MessagePage = () => {
               ))}
           </div>
         </div>
-        <div className="min-h-screen h-fit p-4 lg:p-16">
-          <div>
+
+        <div className="flex-1 w-full px-3 sm:px-6 lg:px-12 pt-4 sm:pt-6 pb-28">
+          <div className="w-full max-w-4xl mx-auto">
             {messageData &&
               messageData.map((data) => (
-                <div key={data._id} className="m-2 lg:m-5">
+                <div key={data._id} className="my-2.5 sm:my-4">
                   <div
                     className={
                       data.from_user_email == localStorage.getItem("email")
-                        ? "flex flex-wrap justify-start"
-                        : "flex flex-wrap justify-end"
+                        ? "flex justify-start"
+                        : "flex justify-end"
                     }
                   >
                     {data.media_type == "text" ? (
                       <div
                         className={
                           data.from_user_email == localStorage.getItem("email")
-                            ? "w-fit h-fit text-sm rounded-lg bg-green-100 p-2 lg:p-4"
-                            : "w-fit h-fit text-sm rounded-lg bg-white p-2 lg:p-4"
+                            ? "max-w-[82%] sm:max-w-[70%] md:max-w-[60%] text-sm sm:text-base rounded-lg bg-green-100 px-3.5 py-2.5 lg:p-4 break-words"
+                            : "max-w-[82%] sm:max-w-[70%] md:max-w-[60%] text-sm sm:text-base rounded-lg bg-white px-3.5 py-2.5 lg:p-4 break-words"
                         }
                       >
-                        <h1 className="w-52 lg:w-auto">{data.text}</h1>
-                        <div className="flex gap-x-2 text-xs text-gray-600 justify-end mt-2">
-                          {moment(data.createdAt).format("hh:mm A")}
+                        <h1 className="break-words">{data.text}</h1>
+                        <div className="flex items-center gap-x-1.5 text-[11px] sm:text-xs text-gray-600 justify-end mt-1.5">
+                          <span>{moment(data.createdAt).format("hh:mm A")}</span>
                           {data.from_user_email ==
                             localStorage.getItem("email") &&
                             (data.seen ? (
-                              <CheckCheck color="blue" size="16" />
+                              <CheckCheck color="blue" size="16" className="shrink-0" />
                             ) : (
-                              <CheckCheck color="gray" size="16" />
+                              <CheckCheck color="gray" size="16" className="shrink-0" />
                             ))}
                         </div>
                       </div>
                     ) : (
-                      <div>
+                      <div className="max-w-[75%] sm:max-w-[55%] md:max-w-[40%]">
                         <img
                           src={data.media_url}
                           alt=""
-                          className="w-50 h-32 lg:h-60 lg:w-50 rounded-lg"
+                          className="w-full max-h-64 h-auto object-cover rounded-lg"
                         />
-                        <p className="flex gap-x-2 text-xs text-gray-600 justify-end mt-2">
-                          {moment(data.createdAt).format("hh:mm A")}
+                        <p className="flex items-center gap-x-1.5 text-[11px] sm:text-xs text-gray-600 justify-end mt-1.5">
+                          <span>{moment(data.createdAt).format("hh:mm A")}</span>
                           {data.from_user_email ==
                             localStorage.getItem("email") &&
                             (data.seen ? (
-                              <CheckCheck color="blue" size="16" />
+                              <CheckCheck color="blue" size="16" className="shrink-0" />
                             ) : (
-                              <CheckCheck color="gray" size="16" />
+                              <CheckCheck color="gray" size="16" className="shrink-0" />
                             ))}
                         </p>
                       </div>
@@ -197,35 +199,37 @@ const MessagePage = () => {
                 </div>
               ))}
           </div>
-          <div ref={bottomElementRef} className="mb-24 lg:mb-0" ></div>
-          <div className="fixed bottom-4 left-10 lg:bottom-2 lg:left-[550px]">
-            <div className="h-16 w-[275px] lg:w-[700px] bg-white rounded-full border-2 p-2 lg:p-5 flex justify-between items-center">
-              <input
-                type="text"
-                placeholder="Type a message..."
-                onChange={(event) => setText(event.target.value)}
-                value={text}
-                className="w-full outline-none placeholder:font-light"
-              />
-              <div className="flex gap-x-4">
-                <button>
-                  <label htmlFor="post-image">
-                    <Image />
-                  </label>
-                  <input
-                    type="file"
-                    onChange={(event) => setImage(event.target.files[0])}
-                    id="post-image"
-                    className="hidden"
-                  />
-                </button>
-                <button
-                  onClick={submitHandler}
-                  className="h-12 w-12 flex justify-center items-center bg-black rounded-full"
-                >
-                  <Send color="white" />
-                </button>
-              </div>
+          <div ref={bottomElementRef} className="h-2"></div>
+        </div>
+
+        <div className="fixed bottom-3 sm:bottom-4 left-0 right-0 lg:left-64 px-3 sm:px-6 lg:px-12 z-30 pointer-events-none">
+          <div className="w-full max-w-4xl mx-auto h-14 sm:h-16 bg-white rounded-full border-2 px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow-sm pointer-events-auto">
+            <input
+              type="text"
+              placeholder="Type a message..."
+              onChange={(event) => setText(event.target.value)}
+              value={text}
+              className="flex-1 min-w-0 text-sm sm:text-base outline-none bg-transparent placeholder:font-light"
+            />
+            <div className="flex items-center gap-x-2.5 sm:gap-x-4 shrink-0">
+              <button type="button" className="cursor-pointer shrink-0">
+                <label htmlFor="post-image" className="cursor-pointer flex items-center justify-center">
+                  <Image className="w-5 h-5 sm:w-6 sm:h-6" />
+                </label>
+                <input
+                  type="file"
+                  onChange={(event) => setImage(event.target.files[0])}
+                  id="post-image"
+                  className="hidden"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={submitHandler}
+                className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 flex justify-center items-center bg-black rounded-full cursor-pointer"
+              >
+                <Send color="white" className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
             </div>
           </div>
         </div>
