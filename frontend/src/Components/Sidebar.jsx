@@ -42,7 +42,7 @@ const Sidebar = () => {
           <img
             src="https://ik.imagekit.io/priyanshu61103/gather-logo.png"
             alt=""
-            className="h-28 w-36 sm:h-32 sm:w-40 object-contain shrink-0"
+            className="h-28 w-36 sm:h-32 sm:w-44 object-contain shrink-0"
           />
         </div>
       </div>
@@ -51,12 +51,12 @@ const Sidebar = () => {
         ref={sidebarRef}
         className={
           !storyButton && commentSection == "" && share == ""
-            ? `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto`
-            : `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-4 fixed inset-y-0 left-0 z-40 overflow-y-auto opacity-10`
+            ? `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-3 fixed inset-y-0 left-0 z-40 overflow-y-auto`
+            : `${sidebarVisibility ? "flex" : "hidden"} lg:flex flex-col justify-between min-h-screen h-full w-64 max-w-[85vw] border-r-2 bg-white px-4 sm:px-5 py-3 fixed inset-y-0 left-0 z-40 overflow-y-auto opacity-10`
         }
       >
         <div>
-          <div className="flex items-center gap-x-2 mb-3">
+          <div className="flex items-center gap-x-2 mb-2">
             <img
               src="../icon.png"
               alt=""
@@ -66,7 +66,7 @@ const Sidebar = () => {
             <img
               src="https://ik.imagekit.io/priyanshu61103/gather-logo.png"
               alt=""
-              className="h-24 w-40 lg:h-36 lg:w-52 object-contain"
+              className="h-28 w-44 lg:h-40 lg:w-60 object-contain"
             />
           </div>
 
@@ -135,39 +135,7 @@ const Sidebar = () => {
               </button>
             </Link>
 
-            <Link to={`/profile/${email}`} className="w-full">
-              <button
-                onClick={() => dispatch(setSelectedPage("Profile"))}
-                className={
-                  selectedPage.payload == "Profile"
-                    ? "flex w-full items-center justify-start rounded-lg p-2.5 gap-x-3 bg-gray-200 cursor-pointer"
-                    : "flex w-full items-center justify-start rounded-lg p-2.5 gap-x-3 hover:bg-gray-100 cursor-pointer"
-                }
-              >
-                <UserIcon className="shrink-0" />
-                <h1 className="text-base lg:text-lg text-gray-600 font-semibold">
-                  Profile
-                </h1>
-              </button>
-            </Link>
-
-            <Link to="/create-post" className="w-full mt-2">
-              <button className="h-11 lg:h-12 w-full bg-black rounded-lg flex justify-center items-center gap-x-2 cursor-pointer">
-                <img
-                  src="https://ik.imagekit.io/priyanshu61103/plus-icon.png"
-                  alt=""
-                  className="h-5 w-5 shrink-0"
-                />
-                <h1 className="text-base lg:text-lg font-semibold text-white">
-                  Create Post
-                </h1>
-              </button>
-            </Link>
-          </div>
-        </div>
-
-        {userProfileData.payload && userProfileData.payload[0] && (
-          <Link to={`/profile/${email}`} className="w-full mt-6">
+            <Link to={`/profile/${email}`} className="w-full"> <button onClick={() => dispatch(setSelectedPage("Profile"))} className={ selectedPage.payload == "Profile" ? "flex w-full items-center justify-start rounded-lg p-2.5 gap-x-3 bg-gray-200 cursor-pointer" : "flex w-full items-center justify-start rounded-lg p-2.5 gap-x-3 hover:bg-gray-100 cursor-pointer" } > <UserIcon className="shrink-0" /> <h1 className="text-base lg:text-lg text-gray-600 font-semibold"> Profile </h1> </button> </Link>  <Link to="/create-post" className="w-full mt-2"> <button className="h-11 lg:h-12 w-full bg-black rounded-lg flex justify-center items-center gap-x-2 cursor-pointer"> <img src="https://ik.imagekit.io/priyanshu61103/plus-icon.png" alt="" className="h-5 w-5 shrink-0" /> <h1 className="text-base lg:text-lg font-semibold text-white"> Create Post </h1> </button> </Link> </div> </div>  {userProfileData.payload && userProfileData.payload[0] && ( <Link to={`/profile/${email}`} className="w-full mt-6">
             <div className="flex items-center gap-x-2.5 hover:bg-gray-200 rounded-xl p-2 min-w-0">
               {profileData.payload[0].profile_picture ? (
                 <img
