@@ -9,12 +9,16 @@ const LogOutPage = () => {
     navigate("/signin");
   };
   return (
-    <div>
-      <button className="h-fit w-fit border-2 border-red-400 lg:p-2 p-1 rounded-lg flex gap-x-2" onClick={logOutHandler}>
-        <LogOut color="red" />
-        <div className="text-red-500 font-semibold text-sm lg:text-lg">
+    <div className="shrink-0">
+      <button
+        type="button"
+        className="h-fit w-fit border-2 border-red-400 hover:bg-red-50 px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-lg flex items-center gap-x-2 cursor-pointer shrink-0"
+        onClick={logOutHandler}
+      >
+        <LogOut color="red" className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
+        <span className="text-red-500 font-semibold text-xs sm:text-sm lg:text-base whitespace-nowrap">
           Logout
-        </div>
+        </span>
       </button>
     </div>
   );

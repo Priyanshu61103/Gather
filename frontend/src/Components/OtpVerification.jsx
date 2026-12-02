@@ -66,42 +66,60 @@ const OtpVerification = () => {
     }
   };
   return (
-    <div className="h-screen w-screen flex justify-center items-center bg-neutral-700">
-      <div className="h-fit w-80 lg:w-96 bg-white text-black rounded-xl flex justify-center mr-10 lg:mr-0 py-10">
-        <div>
+    <div className="min-h-screen w-full overflow-x-hidden flex justify-center items-center bg-neutral-700 px-3 sm:px-6 py-8">
+      <div className="w-full max-w-sm sm:max-w-md bg-white text-black rounded-xl flex justify-center px-4 sm:px-7 py-7 sm:py-10 shadow-lg">
+        <div className="w-full max-w-xs sm:max-w-sm">
           <div className="text-center">
-            <h1 className="font-bold text-lg">Verification</h1>
-            <p className="text-sm text-gray-400">
+            <h1 className="font-bold text-lg sm:text-xl">Verification</h1>
+            <p className="text-xs sm:text-sm text-gray-400 mt-1">
               Please give otp to verify your account
             </p>
           </div>
-          <div>
+          <div className="w-full">
             <form
               action=""
-              className="flex flex-wrap gap-8 justify-center mt-8"
+              className="flex flex-col gap-6 sm:gap-8 items-center mt-6 sm:mt-8 w-full"
               onSubmit={otpChecker}
             >
-              <div>
-                <h1 htmlFor="email" className="font-semibold text-sm mb-1">
+              <div className="w-full flex flex-col items-center">
+                <label
+                  htmlFor="otp-input"
+                  className="self-start font-semibold text-xs sm:text-sm mb-2"
+                >
                   Otp
-                </h1>
-                <OTPInput
-                  value={otp}
-                  onChange={setOtp}
-                  renderSeparator={<span>-</span>}
-                  inputStyle={{
-                    border: "2px solid gray",
-                    borderRadius: "10px",
-                    height: "40px",
-                    width: "40px",
-                    color: "black",
-                    outline: "0",
-                  }}
-                  numInputs={6}
-                  renderInput={(props) => <input {...props} />}
-                />
+                </label>
+                <div className="w-full flex justify-center overflow-x-auto py-1">
+                  <OTPInput
+                    value={otp}
+                    onChange={setOtp}
+                    renderSeparator={
+                      <span className="mx-1 sm:mx-1.5 text-gray-400 font-semibold shrink-0">
+                        -
+                      </span>
+                    }
+                    inputStyle={{
+                      border: "2px solid gray",
+                      borderRadius: "10px",
+                      height: "42px",
+                      width: "36px",
+                      color: "black",
+                      fontWeight: "600",
+                      outline: "0",
+                    }}
+                    numInputs={6}
+                    renderInput={(props) => (
+                      <input
+                        {...props}
+                        className="text-center text-sm sm:text-base shrink-0"
+                      />
+                    )}
+                  />
+                </div>
               </div>
-              <button className="w-72 lg:w-80 p-2 bg-black rounded-lg flex justify-center items-center font-semibold text-white">
+              <button
+                type="submit"
+                className="w-full h-10 sm:h-11 px-4 bg-black hover:bg-neutral-800 rounded-lg flex justify-center items-center text-xs sm:text-sm font-semibold text-white cursor-pointer shrink-0"
+              >
                 Continue
               </button>
             </form>

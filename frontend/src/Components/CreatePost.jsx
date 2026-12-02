@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import SignInPage from "./SignInPage";
 import Sidebar from "./Sidebar";
-import { Image } from "lucide-react";
+import { Image, X } from "lucide-react";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import Alert from "./Alert";
@@ -128,6 +128,23 @@ const CreatePost = () => {
                 className="w-full p-2.5 sm:p-3 text-sm sm:text-base outline-none border-b-2 sm:border-b-4 border-gray-300 focus:border-black placeholder:text-gray-400 resize-none"
               ></textarea>
             </div>
+
+            {postData.image_urls && postData.image_urls[0] && (
+              <div className="relative w-full max-w-sm mt-4 rounded-xl overflow-hidden border border-gray-200">
+                <img
+                  src={URL.createObjectURL(postData.image_urls[0])}
+                  alt="Selected preview"
+                  className="w-full max-h-60 h-auto object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setPostData({ ...postData, image_urls: [] })}
+                  className="absolute top-2 right-2 h-7 w-7 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
 
             <div className="w-full flex justify-between items-center gap-3 pt-4 sm:pt-5">
               <div>

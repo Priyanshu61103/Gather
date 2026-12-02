@@ -171,131 +171,140 @@ const Login = () => {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <div>
+      <div className="w-full max-w-sm sm:max-w-md mx-auto">
         {alertButton.payload != "" && alertButton.payload && (
-          <div className="relative bottom-28 right-[875px] z-20">
+          <div className="mb-3 z-20">
             <Alert />
           </div>
         )}
-        <div
-          className={
-            alertButton.payload != "" &&
-            alertButton.payload &&
-            "relative bottom-13"
-          }
-        >
-          <div className="h-fit w-72 lg:w-96 bg-white text-black rounded-t-xl flex justify-center py-7 lg:py-10">
-            <div>
-              <div className="text-center">
-                <h1 className="font-bold text-md lg:text-lg">Login</h1>
-                <p className="text-xs lg:text-sm text-gray-400">
-                  Welcome back! Please Login to continue.
-                </p>
+
+        <div className="w-full bg-white text-black rounded-t-xl flex justify-center px-4 sm:px-7 py-6 sm:py-9 shadow-sm">
+          <div className="w-full max-w-xs sm:max-w-sm">
+            <div className="text-center">
+              <h1 className="font-bold text-lg sm:text-xl">Login</h1>
+              <p className="text-xs sm:text-sm text-gray-400 mt-1">
+                Welcome back! Please Login to continue.
+              </p>
+            </div>
+
+            <div className="w-full">
+              <div className="min-h-16 sm:h-20 w-full flex justify-center items-center my-2 overflow-hidden">
+                <GoogleLogin
+                  width="250"
+                  onSuccess={googleAuthHandler}
+                  onError={() => console.log("Google Error")}
+                />
               </div>
-              <div>
-                <div className="h-20 w-full flex justify-center items-center">
-                  <GoogleLogin
-                    width="250"
-                    onSuccess={googleAuthHandler}
-                    onError={() => console.log("Google Error")}
+
+              <div className="flex gap-x-3 items-center my-2">
+                <div className="h-0.5 flex-1 bg-gray-200"></div>
+                <p className="text-xs sm:text-sm text-gray-500 shrink-0">or</p>
+                <div className="h-0.5 flex-1 bg-gray-200"></div>
+              </div>
+
+              <form
+                action=""
+                className="flex flex-col gap-5 sm:gap-6 mt-5 sm:mt-6 w-full"
+                onSubmit={loginHandler}
+              >
+                <div className="w-full">
+                  <label
+                    htmlFor="email"
+                    className="block font-semibold text-xs sm:text-sm mb-1.5"
+                  >
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    type="text"
+                    placeholder="Enter your email address"
+                    className="w-full h-10 sm:h-11 px-3 rounded-lg text-xs sm:text-sm outline-none bg-white"
+                    onChange={(event) => {
+                      setEmailValidity("");
+                      setEmail(event.target.value);
+                    }}
+                    style={
+                      emailValidity == ""
+                        ? { border: "2px solid gray" }
+                        : { border: "2px solid red" }
+                    }
                   />
+                  {emailValidity != "" && (
+                    <p className="text-red-500 text-xs mt-1 break-words">
+                      {emailValidity}
+                    </p>
+                  )}
                 </div>
 
-                <div className="flex gap-x-4 justify-center items-center">
-                  <div className="h-0.5 w-28 lg:w-36 bg-gray-100"></div>
-                  <p className="tet-sm text-gray-500">or</p>
-                  <div className="h-0.5 w-28 lg:w-36 bg-gray-100"></div>
-                </div>
-                <form
-                  action=""
-                  className="flex flex-wrap gap-8 justify-center mt-8"
-                  onSubmit={loginHandler}
-                >
-                  <div className={emailValidity != "" && "ml-4 lg:ml-0"}>
-                    <h1
-                      htmlFor="email"
-                      className="font-semibold text-xs lg:text-sm mb-1"
-                    >
-                      Email address
-                    </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter your email address"
-                      className="lg:w-80 w-64 border-2 p-2 rounded-lg placeholder:text-xs lg:text-sm outline-none border-gray-200"
-                      onChange={(event) => {
-                        setEmailValidity("");
-                        setEmail(event.target.value);
-                      }}
-                      style={
-                        emailValidity == ""
-                          ? { border: "2px solid gray" }
-                          : { border: "2px solid red" }
-                      }
-                    />
-                    <p className="ml-4 lg:ml-0 text-red-500">{emailValidity}</p>
-                  </div>
-
-                  <div className={passwordValidity != "" && "ml-4 lg:ml-0"}>
-                    <h1
-                      htmlFor="email"
-                      className="font-semibold text-xs lg:text-sm mb-1"
-                    >
-                      Password
-                    </h1>
-                    <div
-                      className="flex lg:w-80 w-64 border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
-                      style={
-                        passwordValidity == ""
-                          ? { border: "2px solid gray" }
-                          : { border: "2px solid red" }
-                      }
-                    >
-                      {!visibility ? (
-                        <input
-                          type="password"
-                          placeholder="Enter your password"
-                          className="w-76 outline-none placeholder:text-xs lg:text-sm"
-                          onChange={(event) => {
-                            setPasswordValidity("");
-                            setPassword(event.target.value);
-                          }}
-                        />
-                      ) : (
-                        <input
-                          type="text"
-                          placeholder="Create a password"
-                          className="w-76 outline-none placeholder:text-sm"
-                          onChange={(event) => {
-                            setPasswordValidity("");
-                            setPassword(event.target.value);
-                          }}
-                        />
-                      )}
-                      <img
-                        src="https://ik.imagekit.io/priyanshu61103/password-eye-icon.png"
-                        alt=""
-                        className="h-6 w-7"
-                        onClick={() => setVisibility(!visibility)}
+                <div className="w-full">
+                  <label
+                    htmlFor="password"
+                    className="block font-semibold text-xs sm:text-sm mb-1.5"
+                  >
+                    Password
+                  </label>
+                  <div
+                    className="flex w-full h-10 sm:h-11 px-3 rounded-lg items-center justify-between gap-2 bg-white"
+                    style={
+                      passwordValidity == ""
+                        ? { border: "2px solid gray" }
+                        : { border: "2px solid red" }
+                    }
+                  >
+                    {!visibility ? (
+                      <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter your password"
+                        className="flex-1 min-w-0 text-xs sm:text-sm outline-none bg-transparent"
+                        onChange={(event) => {
+                          setPasswordValidity("");
+                          setPassword(event.target.value);
+                        }}
                       />
-                    </div>
-                    <p className="text-red-500">{passwordValidity}</p>
+                    ) : (
+                      <input
+                        id="password"
+                        type="text"
+                        placeholder="Create a password"
+                        className="flex-1 min-w-0 text-xs sm:text-sm outline-none bg-transparent"
+                        onChange={(event) => {
+                          setPasswordValidity("");
+                          setPassword(event.target.value);
+                        }}
+                      />
+                    )}
+                    <img
+                      src="https://ik.imagekit.io/priyanshu61103/password-eye-icon.png"
+                      alt=""
+                      className="h-5 w-6 sm:h-6 sm:w-7 object-contain shrink-0 cursor-pointer"
+                      onClick={() => setVisibility(!visibility)}
+                    />
                   </div>
+                  {passwordValidity != "" && (
+                    <p className="text-red-500 text-xs mt-1 break-words">
+                      {passwordValidity}
+                    </p>
+                  )}
+                </div>
 
-                  <button className="lg:w-80 w-64 p-2 bg-black rounded-lg flex justify-center text-sm lg:text-md items-center font-semibold text-white">
-                    Continue
-                  </button>
-                </form>
-              </div>
+                <button
+                  type="submit"
+                  className="w-full h-10 sm:h-11 px-4 bg-black hover:bg-neutral-800 rounded-lg flex justify-center items-center text-xs sm:text-sm font-semibold text-white cursor-pointer shrink-0"
+                >
+                  Continue
+                </button>
+              </form>
             </div>
           </div>
+        </div>
 
-          <div className="h-fit w-72 lg:w-96 bg-gray-100 text-black rounded-b-xl flex text-sm">
-            <div className="h-12 w-full flex justify-center items-center gap-x-1 text-sm lg:text-md">
-              <p>Don't have an account?</p>
-              <Link to="/signup">
-                <p className="font-semibold">Sign up</p>
-              </Link>
-            </div>
+        <div className="w-full bg-gray-100 text-black rounded-b-xl flex justify-center items-center py-3.5 px-4 text-xs sm:text-sm shadow-sm">
+          <div className="flex flex-wrap justify-center items-center gap-x-1">
+            <p>Don't have an account?</p>
+            <Link to="/signup">
+              <p className="font-semibold hover:underline">Sign up</p>
+            </Link>
           </div>
         </div>
       </div>
