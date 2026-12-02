@@ -89,27 +89,34 @@ const StoryPage = () => {
     switch (mediaData.media_type) {
       case "text":
         viewStoryData = (
-          <div className="text-white text-2xl mx-26 my-52 lg:m-52 flex justify-center">
-            <h1>{mediaData.content}</h1>
+          <div className="flex-1 w-full px-5 sm:px-10 md:px-16 py-6 flex justify-center items-center text-center min-h-0">
+            <h1 className="text-white text-xl sm:text-2xl lg:text-4xl font-semibold max-w-2xl break-words">
+              {mediaData.content}
+            </h1>
           </div>
         );
         break;
       case "image":
         viewStoryData = (
-          <div className="relative flex justify-center w-full bottom-28 z-0">
-            <img src={mediaData.media_url} alt="#" className="h-screen" />
+          <div className="flex-1 w-full px-3 sm:px-8 pb-6 flex justify-center items-center min-h-0 overflow-hidden">
+            <img
+              src={mediaData.media_url}
+              alt="#"
+              className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"
+            />
           </div>
         );
         break;
       case "video":
         viewStoryData = (
-          <div className="h-screen w-full flex justify-center relative bottom-28 z-0">
+          <div className="flex-1 w-full px-3 sm:px-8 pb-6 flex justify-center items-center min-h-0 overflow-hidden">
             <video
               ref={videoRef}
               src={mediaData.media_url}
               onLoadedMetadata={videoHandler}
               alt="#"
               autoPlay
+              className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"
             />
           </div>
         );
@@ -120,51 +127,52 @@ const StoryPage = () => {
   }
 
   return (
-    <div className="overflow-hidden">
+    <div className="h-screen w-screen overflow-hidden">
       {viewStory && (
-        <div>
-          <div
-            className="h-auto w-full font-semibold"
-            style={
-              mediaData && mediaData.media_type == "text"
-                ? { backgroundColor: mediaData.background_color }
-                : { backgroundColor: "black" }
-            }
-          >
-            <div className="h-screen w-full">
-              <div>
-                <div className="flex-1 h-1 w-full bg-gray-300">
-                  {mediaData && mediaData.media_type != "video" && (
-                    <div
-                      className="bg-white h-full transition-all duration-100 ease-linear"
-                      style={{ width: `${progress}%` }}
-                    ></div>
-                  )}
-                </div>
-                <div className="h-20 w-full flex justify-between items-center m-5">
-                  <div
-                    className="h-12 min-w-44 lg:h-20 lg:min-w-52 text-white border-2 border-white rounded-xl flex justify-center items-center gap-x-3 z-20"
-                    style={{ backgroundColor: "rgb(39, 39, 39)" }}
-                  >
-                    {profileData && (
-                      <img
-                        src={profileData.profile_picture}
-                        alt=""
-                        className="h-6 w-6 lg:h-10 lg:w-10 rounded-full"
-                      />
-                    )}
-                    {profileData && <h1 className="text-sm lg:text-md">{profileData.full_name}</h1>}
-                  </div>
-                  <div className="mr-16 lg:mr-10 z-20">
-                    <Link to="/">
-                      <X color="white" size={28} />
-                    </Link>
-                  </div>
-                </div>
-                {viewStoryData}
-              </div>
+        <div
+          className="h-full w-full font-semibold flex flex-col overflow-hidden"
+          style={
+            mediaData && mediaData.media_type == "text"
+              ? { backgroundColor: mediaData.background_color }
+              : { backgroundColor: "black" }
+          }
+        >
+          <div className="w-full h-1 bg-gray-300 shrink-0">
+            {mediaData && mediaData.media_type != "video" && (
+              <div
+                className="bg-white h-full transition-all duration-100 ease-linear"
+                style={{ width: `${progress}%` }}
+              ></div>
+            )}
+          </div>
+
+          <div className="w-full px-3 sm:px-6 lg:px-10 py-3 sm:py-4 flex justify-between items-center gap-3 shrink-0">
+            <div
+              className="h-11 sm:h-14 lg:h-16 min-w-0 max-w-[75%] sm:max-w-xs px-3 sm:px-4 text-white border-2 border-white rounded-xl flex items-center gap-x-2.5 sm:gap-x-3 z-20"
+              style={{ backgroundColor: "rgb(39, 39, 39)" }}
+            >
+              {profileData && (
+                <img
+                  src={profileData.profile_picture}
+                  alt=""
+                  className="h-7 w-7 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full object-cover shrink-0"
+                />
+              )}
+              {profileData && (
+                <h1 className="text-xs sm:text-sm lg:text-base truncate">
+                  {profileData.full_name}
+                </h1>
+              )}
+            </div>
+
+            <div className="z-20 shrink-0">
+              <Link to="/" className="flex items-center justify-center p-1">
+                <X color="white" className="w-6 h-6 sm:w-7 sm:h-7" />
+              </Link>
             </div>
           </div>
+
+          {viewStoryData}
         </div>
       )}
       {!viewStory && <Navigate to="/" />}
