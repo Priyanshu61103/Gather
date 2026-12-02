@@ -71,54 +71,71 @@ const CreatePost = () => {
   };
 
   return (
-    <div>
-      <div className="bg-gray-200">
-        {alertButton.payload != "" && alertButton.payload && <Alert />}
-        <div className="h-screen flex flex-col lg:ml-72 lg:py-10 lg:px-16 w-full">
-          <Sidebar />
-          <div className="ml-4 lg:ml-0 mt-20 lg:mt-0">
-            <h1 className="text-black text-2xl lg:text-4xl font-bold">Create Post</h1>
-            <p className="text-gray-600 font-semibold lg:mt-2">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
+      <Sidebar />
+      <div className="min-h-screen lg:ml-64 pt-20 pb-10 px-4 sm:px-6 lg:pt-8 lg:pb-12 lg:px-10 bg-gray-200">
+        {alertButton.payload != "" && alertButton.payload && (
+          <div className="z-20">
+            <Alert />
+          </div>
+        )}
+        <div className="w-full max-w-2xl">
+          <div className="w-full">
+            <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">
+              Create Post
+            </h1>
+            <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-1">
               Share your thoughts with the world
             </p>
           </div>
-          <div className="h-fit w-fit bg-white rounded-xl p-2 lg:p-5 m-5">
+
+          <div className="w-full bg-white rounded-xl p-4 sm:p-5 lg:p-6 mt-5 sm:mt-7 shadow-xs">
             {(profileData && profileData.payload) && (
-              <div className="flex gap-x-2">
-                {profileData.payload[0].profile_picture != "" ? <img
-                  src={profileData.payload[0].profile_picture}
-                  alt=""
-                  className="h-12 w-12 lg:h-16 lg:w-16 rounded-full"
-                />:<img
-                  src="../profile-logo-2.png"
-                  alt=""
-                  className="h-12 w-12 lg:h-16 lg:w-16 rounded-full"
-                />}
-                <div>
-                  <h1 className="font-bold text-sm lg:text-lg">
+              <div className="flex items-center gap-x-3 min-w-0">
+                {profileData.payload[0].profile_picture != "" ? (
+                  <img
+                    src={profileData.payload[0].profile_picture}
+                    alt=""
+                    className="h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14 rounded-full object-cover shrink-0"
+                  />
+                ) : (
+                  <img
+                    src="../profile-logo-2.png"
+                    alt=""
+                    className="h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14 rounded-full object-cover shrink-0"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <h1 className="font-bold text-sm sm:text-base lg:text-lg truncate">
                     {profileData.payload[0].full_name}
                   </h1>
-                  <div className="flex justify-center items-center gap-x-2 text-gray-600 text-sm">
-                    <p>@{profileData.payload[0].username}</p>
+                  <div className="flex items-center gap-x-2 text-gray-600 text-xs sm:text-sm">
+                    <p className="truncate">@{profileData.payload[0].username}</p>
                   </div>
                 </div>
               </div>
             )}
-            <div className="p-2 lg:p-5">
+
+            <div className="mt-4 sm:mt-5 w-full">
               <textarea
                 name="new-post"
                 id="new-post"
+                rows="4"
                 placeholder="What's happening ?"
                 onChange={(event) =>
                   setPostData({ ...postData, content: event.target.value })
                 }
-                className="h-28 w-64 lg:w-96 p-2 outline-none border-b-4 border-gray-400 placeholder:text-gray-300"
+                className="w-full p-2.5 sm:p-3 text-sm sm:text-base outline-none border-b-2 sm:border-b-4 border-gray-300 focus:border-black placeholder:text-gray-400 resize-none"
               ></textarea>
             </div>
-            <div className="w-full flex justify-between items-center px-4">
+
+            <div className="w-full flex justify-between items-center gap-3 pt-4 sm:pt-5">
               <div>
-                <label htmlFor="post-image">
-                  <Image />
+                <label
+                  htmlFor="post-image"
+                  className="inline-flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 cursor-pointer shrink-0"
+                >
+                  <Image className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" />
                 </label>
                 <input
                   onChange={(event) => {
@@ -132,9 +149,11 @@ const CreatePost = () => {
                   className="hidden"
                 />
               </div>
+
               <button
+                type="button"
                 onClick={submitHandler}
-                className="h-fit w-fit p-4 lg:p-7 lg:py-3 bg-black text-white rounded-xl flex justify-center items-center"
+                className="h-10 sm:h-11 px-4 sm:px-6 bg-black hover:bg-neutral-800 text-white text-xs sm:text-sm lg:text-base font-medium rounded-xl flex justify-center items-center cursor-pointer shrink-0"
               >
                 Publish Post
               </button>

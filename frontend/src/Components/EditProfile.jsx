@@ -71,15 +71,15 @@ const EditProfile = ({ data }) => {
   };
 
   return (
-    <div className="flex justify-center overflow-y-scroll rounded-xl rounded-r-none bg-white items-start ">
-      <div className="h-[500px] w-[300px] lg:h-[600px] lg:w-[600px] p-2 lg:p-5">
-        <h1 className="text-2xl font-bold">Edit Profile</h1>
-        <form encType="multipart/form-data">
-          <div className="mt-5">
-            <h1 className="font-semibold mb-2">Profile Picture</h1>
+    <div className="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-xl bg-white p-4 sm:p-6 shadow-xl">
+      <div className="w-full">
+        <h1 className="text-xl sm:text-2xl font-bold">Edit Profile</h1>
+        <form encType="multipart/form-data" className="w-full">
+          <div className="mt-4 sm:mt-5">
+            <h1 className="font-semibold text-sm sm:text-base mb-2">Profile Picture</h1>
             <label
               htmlFor="profile-photo"
-              className="group h-20 w-20 flex justify-center items-center rounded-full transition-opacity border-0 opacity-100 hover:opacity-70"
+              className="group h-20 w-20 sm:h-24 sm:w-24 flex justify-center items-center rounded-full bg-center transition-opacity border-0 opacity-100 hover:opacity-70 cursor-pointer shrink-0"
               style={{
                 backgroundImage: data.profile_picture
                   ? `url(${data.profile_picture})`
@@ -88,7 +88,7 @@ const EditProfile = ({ data }) => {
               }}
             >
               <div className="hidden group-hover:inline-block">
-                <Edit />
+                <Edit className="w-5 h-5 text-white drop-shadow" />
               </div>
             </label>
             <input
@@ -104,11 +104,11 @@ const EditProfile = ({ data }) => {
             />
           </div>
 
-          <div className="mt-5">
-            <h1 className="font-semibold mb-2">Cover Photo</h1>
+          <div className="mt-4 sm:mt-5">
+            <h1 className="font-semibold text-sm sm:text-base mb-2">Cover Photo</h1>
             <label
               htmlFor="cover-photo"
-              className="group h-32 w-52 lg:h-48 lg:w-80 rounded-xl flex justify-center transition-opacity items-center border-0 opacity-100 hover:opacity-70"
+              className="group h-32 w-full max-w-xs sm:h-40 sm:max-w-sm rounded-xl flex justify-center bg-center transition-opacity items-center border-0 opacity-100 hover:opacity-70 cursor-pointer"
               style={{
                 backgroundImage: data.cover_photo
                   ? `url(${data.cover_photo})`
@@ -117,7 +117,7 @@ const EditProfile = ({ data }) => {
               }}
             >
               <div className="hidden group-hover:inline-block">
-                <Edit />
+                <Edit className="w-5 h-5 text-white drop-shadow" />
               </div>
             </label>
             <input
@@ -130,64 +130,67 @@ const EditProfile = ({ data }) => {
             />
           </div>
 
-          <div className="mt-5">
-            <label className="font-semibold">Name</label>
+          <div className="mt-4 sm:mt-5 flex flex-col gap-1.5">
+            <label className="font-semibold text-sm sm:text-base">Name</label>
             <input
               type="text"
               value={editData.full_name}
-              className="h-8 p-6 w-full border-2 border-gray-300 font-semibold rounded-lg outline-none"
+              className="h-10 sm:h-11 px-3 sm:px-4 w-full border-2 border-gray-300 text-sm sm:text-base font-semibold rounded-lg outline-none"
               onChange={(event) =>
                 setEditData({ ...editData, full_name: event.target.value })
               }
             />
           </div>
 
-          <div className="mt-5">
-            <label className="font-semibold">Username</label>
+          <div className="mt-4 sm:mt-5 flex flex-col gap-1.5">
+            <label className="font-semibold text-sm sm:text-base">Username</label>
             <input
               type="text"
               value={editData.username}
-              className="h-8 p-6 w-full border-2 border-gray-300 font-semibold rounded-lg outline-none"
+              className="h-10 sm:h-11 px-3 sm:px-4 w-full border-2 border-gray-300 text-sm sm:text-base font-semibold rounded-lg outline-none"
               onChange={(event) =>
                 setEditData({ ...editData, username: event.target.value })
               }
             />
           </div>
 
-          <div className="mt-5">
-            <label className="font-semibold">Bio</label>
+          <div className="mt-4 sm:mt-5 flex flex-col gap-1.5">
+            <label className="font-semibold text-sm sm:text-base">Bio</label>
             <textarea
               type="text"
+              rows="3"
               value={editData.bio}
-              className="h-auto p-6 w-full border-2 border-gray-300 font-semibold rounded-lg outline-none"
+              className="p-3 sm:p-4 w-full border-2 border-gray-300 text-sm sm:text-base font-semibold rounded-lg outline-none resize-none"
               onChange={(event) =>
                 setEditData({ ...editData, bio: event.target.value })
               }
             ></textarea>
           </div>
 
-          <div className="mt-5">
-            <label className="font-semibold">Location</label>
+          <div className="mt-4 sm:mt-5 flex flex-col gap-1.5">
+            <label className="font-semibold text-sm sm:text-base">Location</label>
             <input
               type="text"
               value={editData.location}
-              className="h-8 p-6 w-full border-2 border-gray-300  font-semibold rounded-lg outline-none"
+              className="h-10 sm:h-11 px-3 sm:px-4 w-full border-2 border-gray-300 text-sm sm:text-base font-semibold rounded-lg outline-none"
               onChange={(event) =>
                 setEditData({ ...editData, location: event.target.value })
               }
             />
           </div>
 
-          <div className="flex justify-end gap-x-4 mt-2 mb-5">
+          <div className="flex justify-end gap-x-3 mt-5 mb-1">
             <button
+              type="button"
               onClick={cancelHandler}
-              className="h-fit w-fit p-2 flex justify-center items-center border-2 border-gray-300 rounded-lg"
+              className="h-10 px-4 flex justify-center items-center text-xs sm:text-sm font-medium border-2 border-gray-300 hover:bg-gray-100 rounded-lg cursor-pointer"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={submitHandler}
-              className="h-fit w-fit p-2 flex justify-center items-center text-white bg-black rounded-lg"
+              className="h-10 px-4 flex justify-center items-center text-xs sm:text-sm font-medium text-white bg-black hover:bg-neutral-800 rounded-lg cursor-pointer"
             >
               Save Changes
             </button>
