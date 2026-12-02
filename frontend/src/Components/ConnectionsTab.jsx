@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router";
 import { useEffect } from "react";
 import moment from "moment";
+import { toast } from "react-toastify";
 
 const ConnectionsTab = () => {
   const userData = useSelector((state) => state.userData.value);
@@ -21,16 +22,16 @@ const ConnectionsTab = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
         return data.result;
       }
-      alert("Error");
+      toast.error("Error");
       return null;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return null;
     }
   };

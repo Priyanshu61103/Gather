@@ -20,6 +20,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../Redux/Slice/userDataSlice.js";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import Alert from "./Alert.jsx";
+import { toast } from "react-toastify";
 const Connections = () => {
   const userData = useSelector((state) => state.userData.value);
   const alertButton = useSelector((state) => state.alertButton.value);
@@ -48,16 +49,16 @@ const Connections = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
         return data.result;
       }
-      alert("Error");
+      toast.error("Error");
       return null;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return null;
     }
   };
@@ -116,7 +117,7 @@ const Connections = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
@@ -142,17 +143,13 @@ const Connections = () => {
         console.log(updatedPayload);
         dispatch(setUserData(updatedPayload));
         setChanger(true);
+        toast.success("Yayy ! You both are Connected Now");
         return;
       }
-      alert("Connection Not Created");
+      toast.error("Connection Not Created");
       return;
     } catch (error) {
       console.log(error.message);
-      setTimeout(() => {
-        dispatch(setAlertButton(""));
-      }, 5000);
-
-      dispatch(setAlertButton("Yayy ! You both are Connected Now"));
     }
   };
 
@@ -171,7 +168,7 @@ const Connections = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
@@ -195,12 +192,10 @@ const Connections = () => {
         console.log(updatedPayload);
         dispatch(setUserData(updatedPayload));
         setChanger(true);
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-        }, 5000);
-        dispatch(setAlertButton("Connection Declined Successfully"));
+        toast.success("Connection Declined Successfully");
+        return;
       }
-      alert("Connection Not Declined.");
+      toast.error("Connection Not Declined.");
       return;
     } catch (error) {
       console.log(error.message);
@@ -213,11 +208,6 @@ const Connections = () => {
     <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
       <Sidebar />
       <div className="min-h-screen lg:ml-64 pt-20 pb-10 px-4 sm:px-6 lg:pt-8 lg:pb-10 lg:px-10 bg-gray-200">
-        {alertButton.payload != "" && alertButton.payload && (
-          <div className="z-20">
-            <Alert />
-          </div>
-        )}
         <div className="w-full max-w-6xl">
           <div>
             <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">

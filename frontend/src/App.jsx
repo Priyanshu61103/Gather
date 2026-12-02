@@ -21,6 +21,14 @@ function App() {
   return (
     <Provider store={store}>
       <Router>
+         <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          closeOnClick
+          pauseOnHover
+          draggable
+          theme="colored"
+        />
         <Routes>
           <Route path="/" element={<Protected><HomePage /></Protected>}></Route>
           <Route path="/signin" element={<SignInPage />}></Route>

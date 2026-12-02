@@ -6,6 +6,7 @@ import CreateStory from "./CreateStory";
 import { useNavigate } from "react-router";
 import StoryPage from "./StoryPage";
 import { PlusCircle, PlusCircleIcon } from "lucide-react";
+import { toast } from "react-toastify";
 
 const Story = () => {
   const storyButton = useSelector((state) => state.storyButton.value);
@@ -39,14 +40,14 @@ const Story = () => {
           },
         );
 
-        if (!response) return null;
+        if (!response.ok) return null;
 
         const data = await response.json();
         if (data.success) {
           return data.result[0];
         }
       } catch (error) {
-        alert("Error while Fetching Profile at StoryPage.jsx");
+        toast.error("Error while Fetching Profile at StoryPage.jsx");
         console.log(error.message);
         return null;
       }
@@ -65,7 +66,7 @@ const Story = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
@@ -75,7 +76,7 @@ const Story = () => {
         getUsersData(arr);
       }
     } catch (error) {
-      alert("Error");
+      toast.error("Error");
       console.log(error.message);
     }
   };

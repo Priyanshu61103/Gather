@@ -4,6 +4,7 @@ import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import { useDispatch, useSelector } from "react-redux";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import Alert from "./Alert";
+import { toast } from "react-toastify";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -103,8 +104,8 @@ const Login = () => {
         credentials: "include",
       });
 
-      if (!response) {
-        alert("No Response");
+      if (!response.ok) {
+        toast.error("No Response");
         return;
       }
 
@@ -113,19 +114,15 @@ const Login = () => {
         localStorage.setItem("user", data.payload.username);
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-          navigate("/");
-        }, 5000);
-        dispatch(setAlertButton("Welcome back @" + data.payload.username));
+       toast.success("Welcome back @" + data.payload.username);
       } else {
-        alert("Error");
+        toast.error("Error");
         console.log(data.message);
         return;
       }
     } catch (error) {
       console.log(error.message);
-      alert("Error Catched");
+      toast.error("Error Catched");
       return;
     }
   };
@@ -141,7 +138,7 @@ const Login = () => {
         },
       });
 
-      if (!response) {
+      if (!response.ok) {
         alert("Error....");
         return;
       }
@@ -152,19 +149,15 @@ const Login = () => {
         localStorage.setItem("user", data.payload.username);
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-          navigate("/");
-        }, 5000);
-        dispatch(setAlertButton("Welcome @" + data.payload.username));
+        toast.success("Welcome @" + data.payload.username);
       } else {
-        alert("Error");
+        toast.error("Error");
         console.log(data.message);
         return;
       }
     } catch (error) {
       console.log(error.message);
-      alert("Error Catched");
+      toast.error("Error Catched");
       return;
     }
   };
@@ -172,12 +165,6 @@ const Login = () => {
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <div className="w-full max-w-sm sm:max-w-md mx-auto">
-        {alertButton.payload != "" && alertButton.payload && (
-          <div className="mb-3 z-20">
-            <Alert />
-          </div>
-        )}
-
         <div className="w-full bg-white text-black rounded-t-xl flex justify-center px-4 sm:px-7 py-6 sm:py-9 shadow-sm">
           <div className="w-full max-w-xs sm:max-w-sm">
             <div className="text-center">

@@ -3,6 +3,7 @@ import { switchOffShare } from "../Redux/Slice/shareSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { X } from "lucide-react";
 import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, TwitterShareButton, WhatsappIcon, WhatsappShareButton, XIcon } from "react-share";
+import { toast } from "react-toastify";
 
 const Share = () => {
   const share = useSelector((state) => state.share.value);
@@ -14,7 +15,7 @@ const Share = () => {
 
   const copyHandler = async() => {
      await navigator.clipboard.writeText(link);
-     alert("Link Copied");
+     toast.success("Link Copied");
   }
 
   return (

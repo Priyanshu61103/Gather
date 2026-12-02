@@ -14,6 +14,7 @@ import { setUserData } from "../Redux/Slice/userDataSlice.js";
 import { useNavigate } from "react-router";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import Alert from "./Alert.jsx";
+import { toast } from "react-toastify";
 const Discover = () => {
   const [search, setSearch] = useState("");
   const [completeData, setCompleteData] = useState();
@@ -69,8 +70,8 @@ const Discover = () => {
         credentials: "include",
       });
 
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
 
@@ -103,8 +104,8 @@ const Discover = () => {
         credentials: "include",
       });
 
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
 
@@ -114,11 +115,11 @@ const Discover = () => {
         setChanger(true);
         return;
       } else {
-        alert("Error");
+        toast.error("Error");
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -174,7 +175,7 @@ const Discover = () => {
         },
       });
 
-      if (!response) {
+      if (!response.ok) {
         alert("Error");
         return;
       }
@@ -182,10 +183,7 @@ const Discover = () => {
       const data = await response.json();
       if (data.success) {
         // alert("Connection Request Sent.");
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-        }, 5000);
-        dispatch(setAlertButton("Connection Request Sent."));
+        toast.success("Connection Request Sent.");
         let updatedPayload = userData.payload.map((info) => {
           console.log(info);
           if (info.email == profile.email) {
@@ -203,10 +201,10 @@ const Discover = () => {
         setChanger(true);
         return;
       }
-      alert("No Connection Request Sent");
+      toast.error("No Connection Request Sent");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -227,11 +225,6 @@ const Discover = () => {
     <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
       <Sidebar />
       <div className="min-h-screen lg:ml-64 pt-20 pb-10 px-4 sm:px-6 lg:pt-8 lg:pb-10 lg:px-10 bg-gray-200">
-        {alertButton.payload != "" && alertButton.payload && (
-          <div className="z-20">
-            <Alert />
-          </div>
-        )}
         <div className="w-full max-w-6xl">
           <div>
             <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold z-0">

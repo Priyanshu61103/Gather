@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { switchOff, switchOn } from "../Redux/Slice/commentSectionSlice";
 import moment from "moment";
+import {toast} from "react-toastify";
 
 const CommentSection = () => {
   const commentSection = useSelector((state) => state.commentSection.value);
@@ -54,16 +55,16 @@ const CommentSection = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
         return;
       }
-      alert("Not Updated");
+      toast.error("Not Updated");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -106,7 +107,7 @@ const CommentSection = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
@@ -139,7 +140,7 @@ const CommentSection = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
 
@@ -190,7 +191,7 @@ const CommentSection = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
 

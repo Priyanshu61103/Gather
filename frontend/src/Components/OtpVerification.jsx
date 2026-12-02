@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router";
 import { useNavigate } from "react-router";
 import Loader from "./Loader";
+import { toast } from "react-toastify";
 
 const OtpVerification = () => {
   const [otp, setOtp] = useState();
@@ -29,7 +30,7 @@ const OtpVerification = () => {
         credentials: "include",
       });
 
-      if (!response) {
+      if (!response.ok) {
         return;
       }
 
@@ -39,7 +40,7 @@ const OtpVerification = () => {
         localStorage.setItem("user", info.payload.username);
         localStorage.setItem("name", info.payload.full_name);
         localStorage.setItem("email", info.payload.email);
-        alert(
+        toast.success(
           "@" +
             info.payload.username +
             " you have successfully created your account. Please Login in to access Gather.",
@@ -48,11 +49,11 @@ const OtpVerification = () => {
         return;
       }
       console.log(info.message);
-      if (info.message == "Otp Didn't Match") alert(info.message);
-      else alert("Internal Server Error");
+      if (info.message == "Otp Didn't Match") toast.error(info.message);
+      else toast.error("Internal Server Error");
     } catch (error) {
       console.log(error.message);
-      alert("Internal Server Error");
+      toast.error("Internal Server Error");
     }
   };
 
@@ -61,7 +62,7 @@ const OtpVerification = () => {
       event.preventDefault();
       accountCreationHandler();
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -82,12 +83,6 @@ const OtpVerification = () => {
               onSubmit={otpChecker}
             >
               <div className="w-full flex flex-col items-center">
-                <label
-                  htmlFor="otp-input"
-                  className="self-start font-semibold text-xs sm:text-sm mb-2"
-                >
-                  Otp
-                </label>
                 <div className="w-full flex justify-center overflow-x-auto py-1">
                   <OTPInput
                     value={otp}

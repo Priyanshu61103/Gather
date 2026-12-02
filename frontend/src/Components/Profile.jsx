@@ -13,6 +13,7 @@ import Alert from "./Alert";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice";
 import LogOutPage from "./LogOutPage";
 import { setProfileData } from "../Redux/Slice/profileDataSlice";
+import { toast } from "react-toastify";
 const Profile = () => {
   const { email } = useParams();
   const [profile, setProfile] = useState();
@@ -32,8 +33,8 @@ const Profile = () => {
       const response = await fetch(`/api/get-posts-data`, {
         credentials: "include",
       });
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -47,7 +48,7 @@ const Profile = () => {
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -62,8 +63,8 @@ const Profile = () => {
           "content-type": "application/json",
         },
       });
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -131,12 +132,6 @@ const Profile = () => {
     <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
       {!loading && (
         <div className="min-h-screen w-full bg-gray-200">
-          {alertBtn && (
-            <div className="z-20">
-              <Alert />
-            </div>
-          )}
-
           <div
             className={!editButton ? "opacity-100 z-20" : "opacity-50 z-20"}
           >

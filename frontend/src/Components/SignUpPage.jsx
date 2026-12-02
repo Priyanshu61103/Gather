@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import Loader from "./Loader.jsx";
 import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 const SignUpPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -104,19 +105,19 @@ const SignUpPage = () => {
           credentials: "include",
         },
       );
-      if (!response) {
+      if (!response.ok) {
         return;
       }
       const data = await response.json();
       if (!data.success) {
-        alert("ERROR");
+        toast.error("ERROR");
         return;
       }
-      alert("Otp Sent to Given Email Address");
+      toast.success("Otp Sent to Given Email Address");
       navigate("/otp-verification-page", { state: userData });
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -135,8 +136,8 @@ const SignUpPage = () => {
         },
       );
 
-      if (!response) {
-        alert("Error....");
+      if (!response.ok) {
+        toast.error("Error....");
         return;
       }
 
@@ -145,20 +146,20 @@ const SignUpPage = () => {
         localStorage.setItem("user", data.payload.username);
         localStorage.setItem("name", data.payload.full_name);
         localStorage.setItem("email", data.payload.email);
-        alert(
+        toast.success(
           "@" +
             data.payload.username +
             " you have successfully created your account. Please Login in to access Gather.",
         );
         navigate("/signin");
       } else {
-        alert("Error");
+        toast.error("Error");
         console.log(data.message);
         return;
       }
     } catch (error) {
       console.log(error.message);
-      alert("Error Catched");
+      toast.error("Error Catched");
       return;
     }
   };

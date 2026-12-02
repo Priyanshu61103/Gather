@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar";
 import { Eye, MessageSquare } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 const Messages = () => {
   const userData = useSelector((state) => state.userData.value);
   const [connectionArray, setConnectionArray] = useState([]);
@@ -19,16 +20,16 @@ const Messages = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
         return data.result;
       }
-      alert("Error");
+      toast.error("Error");
       return null;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return null;
     }
   };

@@ -5,6 +5,7 @@ import Sidebar from "./Sidebar";
 import { Check, CheckCheck, Image, Send } from "lucide-react";
 import { useSelector } from "react-redux";
 import moment from "moment";
+import { toast } from "react-toastify";
 
 const MessagePage = () => {
   const { email } = useParams();
@@ -38,7 +39,7 @@ const MessagePage = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       console.log(data);
@@ -46,13 +47,13 @@ const MessagePage = () => {
         setMessageData(data.result2);
         return;
       }
-      alert("Messages Not Loaded");
+      toast.error("Messages Not Loaded");
       return;
     }else{
        navigate("/")
     }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -95,17 +96,17 @@ const MessagePage = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok) return;
       const data = await response.json();
       if (data.success) {
         setChanger(true);
         return;
       }
 
-      alert("Message Not Sent.");
+      toast.error("Message Not Sent.");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };

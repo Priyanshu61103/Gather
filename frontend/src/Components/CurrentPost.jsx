@@ -22,6 +22,7 @@ import { switchOffShare, switchOnShare } from "../Redux/Slice/shareSlice";
 import CommentSection from "./CommentSection";
 import Share from "./Share";
 import Loader from "./Loader";
+import { toast } from "react-toastify";
 const CurrentPost = () => {
   const userProfileData = useSelector((state) => state.userProfileData.value);
   const profileData = useSelector((state) => state.profileData.value);
@@ -61,7 +62,7 @@ const CurrentPost = () => {
         },
       );
       if (!response) {
-        alert("Error");
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -78,7 +79,7 @@ const CurrentPost = () => {
       }
     } catch (error) {
       console.log(error.message);
-      alert("Error");
+      toast.error("Error");
       return;
     }
   };
@@ -119,10 +120,10 @@ const CurrentPost = () => {
         setPostData(arr2);
         return;
       }
-      alert("Likes Not Updated");
+      toast.error("Likes Not Updated");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -144,10 +145,10 @@ const CurrentPost = () => {
         getUserData();
         return;
       }
-      alert("Post Not Loaded");
+      toast.error("Post Not Loaded");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -166,7 +167,7 @@ const CurrentPost = () => {
         },
       );
       if (!response) {
-        alert("Error");
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -175,11 +176,11 @@ const CurrentPost = () => {
         dispatch(setUserProfileData(data.result));
         return;
       } else {
-        alert("Error");
+        toast.error("Error");
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       console.log(error.message);
       return;
     }
@@ -226,10 +227,10 @@ const CurrentPost = () => {
       if (data.success) {
         return;
       }
-      alert("Not Updated");
+      toast.error("Not Updated");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -278,10 +279,10 @@ const CurrentPost = () => {
       if (data.success) {
         return;
       }
-      alert("Not Updated");
+      toast.error("Not Updated");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -320,7 +321,7 @@ const CurrentPost = () => {
         dataSetter(arr);
         return;
       }
-      alert("Comments Not Loaded");
+      toast.error("Comments Not Loaded");
       return;
     } catch (error) {
       console.log(error.message);
@@ -361,12 +362,12 @@ const CurrentPost = () => {
       const data = await response.json();
 
       if (data.success) {
-        alert("Comment Added");
+        toast.success("Comment Added");
         setChanger(true);
         setText("");
         return;
       }
-      alert("Comment Not Added");
+      toast.error("Comment Not Added");
       return;
     } catch (error) {
       console.log(error.message);

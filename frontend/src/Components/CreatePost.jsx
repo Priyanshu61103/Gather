@@ -5,6 +5,7 @@ import { Image, X } from "lucide-react";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import Alert from "./Alert";
+import { toast } from "react-toastify";
 const CreatePost = () => {
   const [postData, setPostData] = useState({
     content: "",
@@ -17,7 +18,7 @@ const CreatePost = () => {
     try {
       console.log(postData);
       if (postData.content == "" && postData.image_urls == []) {
-        alert("Write Something to Post");
+        toast.error("Write Something to Post");
         return;
       }
       const formData = new FormData();
@@ -42,30 +43,21 @@ const CreatePost = () => {
         credentials:"include"
       });
 
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
 
       const data = await response.json();
       if (data.success) {
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-        }, 5000);
-        dispatch(setAlertButton("Posted Successfully"));
+        toast.success("Posted Successfully");
         return;
       } else {
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-        }, 5000);
-        dispatch(setAlertButton("Not Posted"));
+        toast.error("Not Posted");
         return;
       }
     } catch (error) {
-      setTimeout(() => {
-        dispatch(setAlertButton(""));
-      }, 5000);
-      dispatch(setAlertButton(error.message));
+      toast.error(error.message);
       return;
     }
   };
@@ -74,11 +66,6 @@ const CreatePost = () => {
     <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
       <Sidebar />
       <div className="min-h-screen lg:ml-64 pt-20 pb-10 px-4 sm:px-6 lg:pt-8 lg:pb-12 lg:px-10 bg-gray-200">
-        {alertButton.payload != "" && alertButton.payload && (
-          <div className="z-20">
-            <Alert />
-          </div>
-        )}
         <div className="w-full max-w-2xl">
           <div className="w-full">
             <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold">

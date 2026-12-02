@@ -12,6 +12,7 @@ import { setProfileData } from "../Redux/Slice/profileDataSlice.js";
 import { setUserProfileData } from "../Redux/Slice/userProfileDataSlice.js";
 import CommentSection from "./CommentSection.jsx";
 import Share from "./Share.jsx";
+import { toast } from "react-toastify";
 
 function HomePage() {
   const storyButton = useSelector((state) => state.storyButton.value);
@@ -37,8 +38,8 @@ function HomePage() {
           },
         },
       );
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -48,11 +49,11 @@ function HomePage() {
         dispatch(setUserProfileData(data.result));
         return;
       } else {
-        alert("Error");
+        toast.error("Error");
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       console.log(error.message);
       return;
     }

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setEditButton } from "../Redux/Slice/editSlice";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice";
 import Alert from "./Alert";
+import {toast} from "react-toastify";
 
 const EditProfile = ({ data }) => {
   const [editData, setEditData] = useState(data);
@@ -11,7 +12,7 @@ const EditProfile = ({ data }) => {
   const updateData = async () => {
     const formData = new FormData();
     if(editData.full_name.trim() === editData.username.trim()){
-       alert("Username and Full Name cannot be same");
+      toast.error("Username and Full Name cannot be same");
        return;
     }
     formData.append("bio", editData.bio);
@@ -37,7 +38,7 @@ const EditProfile = ({ data }) => {
         body: formData,
         credentials: "include",
       });
-      if (!response) {
+      if (!response.ok) {
         console.log("Error.....");
         return;
       }
@@ -48,13 +49,16 @@ const EditProfile = ({ data }) => {
         localStorage.setItem("user", editData.username);
         localStorage.setItem("name", editData.full_name);
         dispatch(setAlertButton("Profile Updated"));
+        toast.success("Profile Updated");
         return;
       } else {
         dispatch(setAlertButton("Profile Not Updated"));
+        toast.error("Profile Not Updated");
         return;
       }
     } catch (error) {
       dispatch(setAlertButton(error.message));
+      toast.error(error.message);
       return;
     }
   };

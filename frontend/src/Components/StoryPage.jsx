@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { Link } from "react-router";
 import { useRef } from "react";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 const StoryPage = () => {
   const { id } = useParams();
   const [mediaData, setMediaData] = useState();
@@ -25,7 +26,7 @@ const StoryPage = () => {
         },
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
@@ -35,7 +36,7 @@ const StoryPage = () => {
         return;
       }
     } catch (error) {
-      alert("Error at StoryPage.jsx");
+      toast.error("Error at StoryPage.jsx");
       console.log(error.message);
       return;
     }

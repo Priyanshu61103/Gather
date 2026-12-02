@@ -8,6 +8,7 @@ import { switchOff } from "../Redux/Slice/storySlice";
 import { useNavigate } from "react-router";
 import { setAlertButton } from "../Redux/Slice/alertButtonSlice";
 import Alert from "./Alert";
+import { toast } from "react-toastify";
 const CreateStory = () => {
   const bgColor = [
     "#134CAE",
@@ -45,7 +46,7 @@ const CreateStory = () => {
     try {
       event.preventDefault();
       if (text.trim() == "" && !upload) {
-        alert("Please Attach Something to Upload");
+        toast.error("Please Attach Something to Upload");
         return;
       }
       const formData = new FormData();
@@ -67,34 +68,25 @@ const CreateStory = () => {
         body: formData,
       });
 
-      if (!response) return;
+      if (!response.ok) return;
 
       const data = await response.json();
       if (data.success) {
         console.log(data.result);
         //alert("Story Posted Successfully");
-        setTimeout(() => {
-          dispatch(setAlertButton(""));
-          dispatch(switchOff());
-        }, 5000);
-        dispatch(setAlertButton("Story Posted Successfully"));
+        toast.success("Story Posted Successfully");
       } else {
-        alert("Story Not Posted Successfully");
+        toast.error("Story Not Posted Successfully");
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
   return (
     <div className="fixed inset-0 z-50 flex justify-center items-start sm:items-center overflow-y-auto px-3 sm:px-6 py-6 sm:py-8">
       <div className="w-full max-w-[515px] my-auto">
-        {alertButton.payload != "" && alertButton.payload && (
-          <div className="mb-3 z-20">
-            <Alert />
-          </div>
-        )}
         <div className="w-full">
           <div className="h-11 sm:h-12 w-full flex items-center justify-between mb-3">
             <button

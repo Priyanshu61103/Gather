@@ -10,6 +10,7 @@ import { setUserData } from "../Redux/Slice/userDataSlice.js";
 import { switchOff, switchOn } from "../Redux/Slice/commentSectionSlice.js";
 import CommentSection from "./CommentSection.jsx";
 import { switchOffShare, switchOnShare } from "../Redux/Slice/shareSlice.js";
+import { toast } from "react-toastify";
 
 const Posts = () => {
   let contentArray = [];
@@ -41,8 +42,8 @@ const Posts = () => {
           credentials: "include",
         },
       );
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.success("Error");
         return;
       }
       const data = await response.json();
@@ -60,7 +61,7 @@ const Posts = () => {
         setArr(temp);
       }
     } catch (error) {
-      alert("Error");
+      toast.error("Error");
       return;
     }
   };
@@ -88,7 +89,7 @@ const Posts = () => {
         },
       );
 
-      if (!response) return;
+      if (!response.ok.ok) return;
 
       const data = await response.json();
 
@@ -101,10 +102,10 @@ const Posts = () => {
         setPostData(arr2);
         return;
       }
-      alert("Likes Not Updated");
+      toast.error("Likes Not Updated");
       return;
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
@@ -117,8 +118,8 @@ const Posts = () => {
           credentials: "include",
         },
       );
-      if (!response) {
-        alert("Error");
+      if (!response.ok) {
+        toast.error("Error");
         return;
       }
       const data = await response.json();
@@ -130,11 +131,11 @@ const Posts = () => {
         getUsersData();
         return;
       } else {
-        alert("Posts Not Loaded");
+        toast.error("Posts Not Loaded");
         return;
       }
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
       return;
     }
   };
