@@ -224,120 +224,128 @@ const Discover = () => {
   };
 
   return (
-    <div>
-      <div className="min-h-screen h-fit flex flex-col lg:ml-72 lg:py-10 lg:px-16 w-[1110px] bg-gray-200">
-        <Sidebar />
-        <div>
-          {alertButton.payload != "" && alertButton.payload && (
-            <div className="relative bottom-24 right-32 z-20">
-              <Alert />
-            </div>
-          )}
-          <div
-            className={
-              alertButton.payload != "" &&
-              alertButton.payload &&
-              "relative bottom-24"
-            }
-          >
-            <div className="mt-16 lg:mt-0 p-2 lg:p-0">
-              <h1 className="text-black text-2xl lg:text-4xl font-bold z-0">
-                Discover
-              </h1>
-              <p className="text-gray-600 font-semibold w-[300px] text-sm lg:text-md lg:mt-2">
-                Connect with amazing people and grow your network
-              </p>
-            </div>
-            <div className="h-14 lg:h-28 w-fit p-3 lg:p-5 flex justify-center items-center bg-white m-6 ml-3 lg:mt-10">
-              <div className="h-7 w-7 lg:h-10 lg:w-10 border-2 border-r-0 border-gray-300 flex justify-center items-center rounded-lg rounded-r-none">
-                <SearchIcon color="gray" />
-              </div>
-              <input
-                type="text"
-                name="discover-search"
-                id="discover-search"
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  if (e.target.value.trim() == "") {
-                    setConnectionsData(connectionsCompleteData);
-                  }
-                  searchHandler();
-                }}
-                placeholder="Search people by name,username,bio,or location..."
-                className="h-7 lg:h-10 w-72 lg:w-[800px] border-2 border-l-0 border-gray-300 rounded-lg rounded-l-none outline-none placeholder:font-light placeholder:text-gray-800"
-              />
-            </div>
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-200">
+      <Sidebar />
+      <div className="min-h-screen lg:ml-64 pt-20 pb-10 px-4 sm:px-6 lg:pt-8 lg:pb-10 lg:px-10 bg-gray-200">
+        {alertButton.payload != "" && alertButton.payload && (
+          <div className="z-20">
+            <Alert />
+          </div>
+        )}
+        <div className="w-full max-w-6xl">
+          <div>
+            <h1 className="text-black text-2xl sm:text-3xl lg:text-4xl font-bold z-0">
+              Discover
+            </h1>
+            <p className="text-gray-600 font-semibold text-xs sm:text-sm lg:text-base mt-1">
+              Connect with amazing people and grow your network
+            </p>
+          </div>
 
-            <div className="flex w-[300px] lg:w-auto m-5 lg:m-0 flex-wrap gap-2 mt-5">
-              {connectionsData &&
-                connectionsData.map((data) => (
-                  <div
-                    className="w-72 h-80 lg:max-h-[500px] lg:w-80 border-2 border-gray-400 rounded-lg bg-white flex p-2 lg:p-4 justify-center items-center"
-                    key={data._id}
-                  >
-                    <div>
-                      <div className="w-72 lg:w-96 flex flex-wrap ml-6 lg:ml-0 lg:mt-2 justify-center items-center gap-x-2 lg:gap-x-4">
-                        <img
-                          src={data.profile_picture}
-                          alt=""
-                          className="h-12 w-12 lg:h-16 lg:w-16 rounded-full"
-                        />
-                        <div>
-                          <h1 className="font-bold text-sm lg:text-md">
-                            {data.full_name}
-                          </h1>
-                          <p className="text-gray-600 text-sm lg:text-md">
-                            @{data.username}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="h-20 w-72 lg:w-96 ml-10 lg:ml-0 mt-4 mb-8 lg:mt-8 text-sm lg:text-md flex justify-center items-center text-gray-900">
-                        <p className="w-64">{data.bio}</p>
-                      </div>
-                      <div className="w-72 lg:w-96 flex justify-center gap-4 ml-6 lg:ml-0 my-4">
-                        <button className="border-2 border-gray-400 rounded-full flex text-xs gap-x-2 p-1 lg:p-2">
-                          <LocationEdit />
-                          <p>{data.location}</p>
-                        </button>
+          <div className="w-full max-w-4xl p-2.5 sm:p-4 lg:p-5 rounded-xl flex items-center bg-white my-5 sm:my-7 shadow-xs">
+            <div className="h-9 w-9 sm:h-10 sm:w-10 border-2 border-r-0 border-gray-300 flex justify-center items-center rounded-l-lg shrink-0">
+              <SearchIcon color="gray" className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+            <input
+              type="text"
+              name="discover-search"
+              id="discover-search"
+              onChange={(e) => {
+                setSearch(e.target.value);
+                if (e.target.value.trim() == "") {
+                  setConnectionsData(connectionsCompleteData);
+                }
+                searchHandler();
+              }}
+              placeholder="Search people by name,username,bio,or location..."
+              className="h-9 sm:h-10 flex-1 min-w-0 pr-3 border-2 border-l-0 border-gray-300 rounded-r-lg text-xs sm:text-sm lg:text-base outline-none placeholder:font-light placeholder:text-gray-800"
+            />
+          </div>
 
-                        <button className="border-2 border-gray-400 rounded-full text-xs p-1 lg:p-2">
-                          <p>{data.followers.length} Followers</p>
-                        </button>
-                      </div>
-                      <div className="w-72 lg:w-96 flex justify-center gap-2 ml-6 lg:ml-0 my-3">
-                        <button
-                          className="w-28 lg:w-36 text-sm lg:text-md flex justify-center items-center bg-black text-white rounded-lg gap-x-2 p-2"
-                          onClick={() => followHandler(data.email)}
-                        >
-                          <UserPlus color="white" />
-                          {followingArray.includes(data.email) ? (
-                            <p>Following</p>
-                          ) : (
-                            <p>Follow</p>
-                          )}
-                        </button>
-
-                        <button
-                          className="w-28 lg:w-36 text-sm lg:text-md flex justify-center items-center bg-black text-white rounded-lg gap-x-2 p-2"
-                          onClick={() => connectHandler(data.email)}
-                        >
-                          <div className="flex gap-x-2">
-                            <Link color="white" />
-                            {data.receiveRequest.includes(profile.email) ||
-                            data.sentRequest.includes(profile.email) ? (
-                              <p className="mt-1">Pending</p>
-                            ) : data.connections.includes(profile.email) ? (
-                              <p className="mt-1">Connected</p>
-                            ) : (
-                              <p className="mt-1">Connect</p>
-                            )}
-                          </div>
-                        </button>
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 mt-5">
+            {connectionsData &&
+              connectionsData.map((data) => (
+                <div
+                  className="w-full border-2 border-gray-300 rounded-xl bg-white flex flex-col justify-between p-4 sm:p-5 overflow-hidden"
+                  key={data._id}
+                >
+                  <div className="w-full">
+                    <div className="w-full flex flex-col items-center text-center gap-2">
+                      <img
+                        src={data.profile_picture}
+                        alt=""
+                        className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover shrink-0"
+                      />
+                      <div className="w-full min-w-0">
+                        <h1 className="font-bold text-sm sm:text-base truncate">
+                          {data.full_name}
+                        </h1>
+                        <p className="text-gray-600 text-xs sm:text-sm truncate">
+                          @{data.username}
+                        </p>
                       </div>
                     </div>
+
+                    <div className="min-h-14 w-full mt-3 mb-4 text-xs sm:text-sm flex justify-center items-center text-center text-gray-900">
+                      <p className="w-full line-clamp-3 break-words">
+                        {data.bio}
+                      </p>
+                    </div>
                   </div>
-                ))}
-            </div>
+
+                  <div className="w-full">
+                    <div className="w-full flex flex-wrap justify-center items-center gap-2 my-3">
+                      <button
+                        type="button"
+                        className="border-2 border-gray-300 rounded-full flex items-center text-xs gap-x-1.5 px-2.5 py-1 max-w-full"
+                      >
+                        <LocationEdit className="w-3.5 h-3.5 shrink-0" />
+                        <p className="truncate">{data.location}</p>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="border-2 border-gray-300 rounded-full text-xs px-2.5 py-1 shrink-0"
+                      >
+                        <p>{data.followers.length} Followers</p>
+                      </button>
+                    </div>
+
+                    <div className="w-full flex items-center gap-2 mt-3">
+                      <button
+                        type="button"
+                        className="flex-1 min-w-0 text-xs sm:text-sm flex justify-center items-center bg-black hover:bg-neutral-800 text-white rounded-lg gap-x-1.5 py-2 px-2.5 cursor-pointer"
+                        onClick={() => followHandler(data.email)}
+                      >
+                        <UserPlus color="white" className="w-4 h-4 shrink-0" />
+                        {followingArray.includes(data.email) ? (
+                          <p className="truncate">Following</p>
+                        ) : (
+                          <p className="truncate">Follow</p>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        className="flex-1 min-w-0 text-xs sm:text-sm flex justify-center items-center bg-black hover:bg-neutral-800 text-white rounded-lg gap-x-1.5 py-2 px-2.5 cursor-pointer"
+                        onClick={() => connectHandler(data.email)}
+                      >
+                        <div className="flex items-center gap-x-1.5 min-w-0">
+                          <Link color="white" className="w-4 h-4 shrink-0" />
+                          {data.receiveRequest.includes(profile.email) ||
+                          data.sentRequest.includes(profile.email) ? (
+                            <p className="truncate">Pending</p>
+                          ) : data.connections.includes(profile.email) ? (
+                            <p className="truncate">Connected</p>
+                          ) : (
+                            <p className="truncate">Connect</p>
+                          )}
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
       </div>
